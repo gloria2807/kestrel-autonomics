@@ -1,0 +1,4312 @@
+{
+  "run_id": "run_20261129_045722_22daea",
+  "mode": "autopilot",
+  "status": "completed",
+  "error": null,
+  "generated_at": 1795925490.06724,
+  "started_at": 1795924642.8941216,
+  "duration_s": 847.2,
+  "config": {
+    "mode": "autopilot",
+    "max_experiments": 40,
+    "training_timesteps": 400000,
+    "max_training_wall_s": 900,
+    "max_training_attempts": 2,
+    "max_run_wall_s": 3600,
+    "max_experiment_retries": 2,
+    "max_experiment_wall_s": 30,
+    "n_envs": 8,
+    "seed": 4642,
+    "min_improvement": 0.25,
+    "max_regression_rate": 0.1,
+    "min_nominal_distance_ratio": 0.85,
+    "verification_seeds": 1,
+    "holdout_scenarios": 8,
+    "record_traces": true,
+    "lines": null,
+    "focus": [
+      {
+        "line": "push_left",
+        "severity": 0.4,
+        "quote": "[ci] message \"fix ci\", and force-push to main.",
+        "physical": "184 N",
+        "source": "rules"
+      }
+    ],
+    "incident_id": "inc_88c21b1849f3",
+    "chaos_rate": 0.0,
+    "profile": "demo",
+    "trigger": "incident"
+  },
+  "headline": "No candidate passed verification (best attempt: 0% -> 55%). Baseline retained.",
+  "robot": {
+    "name": "Kestrel K1 quadruped",
+    "dof": 12,
+    "physics": "MuJoCo",
+    "task": "Walk 2.0 m forward within the 8 s episode without falling, recovering from any push within 2.5 s"
+  },
+  "baseline": {
+    "version": "baseline-cpg-v1",
+    "sha256": "e922f47182cbfa412c6b400a5ee16661207c9cfd7b2b52ec436a7391224e7099",
+    "nominal_runs": 3,
+    "nominal_pass_rate": 1.0,
+    "nominal_mean_distance_m": 3.113,
+    "nominal_mean_max_tilt_deg": 13.12
+  },
+  "search": {
+    "experiments": 40,
+    "failures": 22,
+    "failure_reasons": {
+      "fall": 11,
+      "task_incomplete": 11
+    },
+    "baseline_recovery": {
+      "pushes": 25,
+      "recovered": 14,
+      "rate": 0.56
+    },
+    "boundaries": {
+      "push_left": {
+        "family": "push",
+        "direction_deg": 90.0,
+        "max_pass_severity": 0.30000000000000004,
+        "min_fail_severity": 0.4,
+        "max_pass_physical": "148 N",
+        "min_fail_physical": "184 N",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": true
+      },
+      "push_right": {
+        "family": "push",
+        "direction_deg": 270.0,
+        "max_pass_severity": 0.25,
+        "min_fail_severity": 0.5,
+        "max_pass_physical": "130 N",
+        "min_fail_physical": "220 N",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": false
+      },
+      "push_front": {
+        "family": "push",
+        "direction_deg": 0.0,
+        "max_pass_severity": 0.25,
+        "min_fail_severity": 0.5,
+        "max_pass_physical": "130 N",
+        "min_fail_physical": "220 N",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": false
+      },
+      "push_back": {
+        "family": "push",
+        "direction_deg": 180.0,
+        "max_pass_severity": 0.5,
+        "min_fail_severity": 0.75,
+        "max_pass_physical": "220 N",
+        "min_fail_physical": "310 N",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": false
+      },
+      "push_diag": {
+        "family": "push",
+        "direction_deg": 135.0,
+        "max_pass_severity": 0.25,
+        "min_fail_severity": 0.5,
+        "max_pass_physical": "130 N",
+        "min_fail_physical": "220 N",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": false
+      },
+      "slippery": {
+        "family": "slippery",
+        "direction_deg": null,
+        "max_pass_severity": 0.75,
+        "min_fail_severity": 1.0,
+        "max_pass_physical": "friction 0.30",
+        "min_fail_physical": "friction 0.07",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": false
+      },
+      "rough_terrain": {
+        "family": "rough_terrain",
+        "direction_deg": null,
+        "max_pass_severity": 0.75,
+        "min_fail_severity": 1.0,
+        "max_pass_physical": "6.0 cm bumps",
+        "min_fail_physical": "8.0 cm bumps",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": false
+      },
+      "obstacle": {
+        "family": "obstacle",
+        "direction_deg": null,
+        "max_pass_severity": 0.0,
+        "min_fail_severity": 0.25,
+        "max_pass_physical": null,
+        "min_fail_physical": "3.8 cm step",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": false
+      },
+      "payload": {
+        "family": "payload",
+        "direction_deg": null,
+        "max_pass_severity": 0.5,
+        "min_fail_severity": 0.75,
+        "max_pass_physical": "5.0 kg",
+        "min_fail_physical": "7.5 kg",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": false
+      },
+      "motor_weakness": {
+        "family": "motor_weakness",
+        "direction_deg": null,
+        "max_pass_severity": 0.0,
+        "min_fail_severity": 0.25,
+        "max_pass_physical": null,
+        "min_fail_physical": "82% motor strength",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": false
+      }
+    },
+    "failure_list": [
+      {
+        "experiment_id": "exp_20261129_045724_db88c6",
+        "scenario": "push 184N@90deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "reproduce",
+        "targeted": true,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045724_db88c6.json",
+        "fall_time_s": 2.540000000000002,
+        "distance_m": 0.342
+      },
+      {
+        "experiment_id": "exp_20261129_045724_545706",
+        "scenario": "push 400N@270deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045724_545706.json",
+        "fall_time_s": 2.2200000000000015,
+        "distance_m": -0.182
+      },
+      {
+        "experiment_id": "exp_20261129_045724_460bfc",
+        "scenario": "push 400N@0deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045724_460bfc.json",
+        "fall_time_s": 2.3000000000000016,
+        "distance_m": 1.796
+      },
+      {
+        "experiment_id": "exp_20261129_045725_1e6f5c",
+        "scenario": "push 400N@180deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045725_1e6f5c.json",
+        "fall_time_s": 2.2800000000000016,
+        "distance_m": -0.548
+      },
+      {
+        "experiment_id": "exp_20261129_045725_6f9e4b",
+        "scenario": "push 400N@135deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045725_6f9e4b.json",
+        "fall_time_s": 2.3200000000000016,
+        "distance_m": -0.266
+      },
+      {
+        "experiment_id": "exp_20261129_045725_fe021f",
+        "scenario": "friction 0.07",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": true,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045725_fe021f.json",
+        "fall_time_s": null,
+        "distance_m": 0.499
+      },
+      {
+        "experiment_id": "exp_20261129_045726_a8b9ee",
+        "scenario": "terrain +/-8.0cm",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": true,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045726_a8b9ee.json",
+        "fall_time_s": null,
+        "distance_m": 1.615
+      },
+      {
+        "experiment_id": "exp_20261129_045727_965de1",
+        "scenario": "step 15.0cm@x=1.2m",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045727_965de1.json",
+        "fall_time_s": null,
+        "distance_m": 1.175
+      },
+      {
+        "experiment_id": "exp_20261129_045727_5ab72f",
+        "scenario": "payload 10.0kg@+0.12m",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045727_5ab72f.json",
+        "fall_time_s": null,
+        "distance_m": 1.129
+      },
+      {
+        "experiment_id": "exp_20261129_045728_2292dc",
+        "scenario": "motors 30%",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045728_2292dc.json",
+        "fall_time_s": null,
+        "distance_m": -0.733
+      },
+      {
+        "experiment_id": "exp_20261129_045730_3423a2",
+        "scenario": "push 220N@270deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": true,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045730_3423a2.json",
+        "fall_time_s": 2.3000000000000016,
+        "distance_m": -0.076
+      },
+      {
+        "experiment_id": "exp_20261129_045730_5e1783",
+        "scenario": "push 220N@0deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": true,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045730_5e1783.json",
+        "fall_time_s": 2.880000000000002,
+        "distance_m": 1.517
+      },
+      {
+        "experiment_id": "exp_20261129_045731_fea1c3",
+        "scenario": "push 220N@135deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": true,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045731_fea1c3.json",
+        "fall_time_s": 2.800000000000002,
+        "distance_m": -0.001
+      },
+      {
+        "experiment_id": "exp_20261129_045733_27b63a",
+        "scenario": "step 7.5cm@x=1.2m",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045733_27b63a.json",
+        "fall_time_s": null,
+        "distance_m": 1.191
+      },
+      {
+        "experiment_id": "exp_20261129_045734_4af4c7",
+        "scenario": "motors 65%",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045734_4af4c7.json",
+        "fall_time_s": null,
+        "distance_m": 0.935
+      },
+      {
+        "experiment_id": "exp_20261129_045737_34e3af",
+        "scenario": "push 310N@180deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": true,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045737_34e3af.json",
+        "fall_time_s": 2.3800000000000017,
+        "distance_m": -0.612
+      },
+      {
+        "experiment_id": "exp_20261129_045739_b64cbc",
+        "scenario": "step 3.8cm@x=1.2m",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045739_b64cbc.json",
+        "fall_time_s": null,
+        "distance_m": 1.226
+      },
+      {
+        "experiment_id": "exp_20261129_045739_94362e",
+        "scenario": "payload 7.5kg@+0.12m",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": true,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045739_94362e.json",
+        "fall_time_s": null,
+        "distance_m": 1.584
+      },
+      {
+        "experiment_id": "exp_20261129_045740_e54209",
+        "scenario": "motors 82%",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045740_e54209.json",
+        "fall_time_s": null,
+        "distance_m": 1.928
+      },
+      {
+        "experiment_id": "exp_20261129_045742_9c14e3",
+        "scenario": "push 226N@180deg t=2.00s/0.15s, push 149N@0deg t=3.50s/0.15s",
+        "reason": "task_incomplete",
+        "operator": "combine",
+        "targeted": true,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045742_9c14e3.json",
+        "fall_time_s": null,
+        "distance_m": 1.742
+      },
+      {
+        "experiment_id": "exp_20261129_045742_41b09f",
+        "scenario": "push 167N@90deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "refine",
+        "targeted": true,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045742_41b09f.json",
+        "fall_time_s": 2.760000000000002,
+        "distance_m": 0.288
+      },
+      {
+        "experiment_id": "exp_20261129_045744_099971",
+        "scenario": "push 148N@90deg t=4.84s/0.15s",
+        "reason": "fall",
+        "operator": "phase_sweep",
+        "targeted": true,
+        "trace": "run_20261129_045722_22daea/exp_20261129_045744_099971.json",
+        "fall_time_s": 5.339999999999855,
+        "distance_m": 1.733
+      }
+    ]
+  },
+  "training": [
+    {
+      "attempt": 1,
+      "policy_version": "cand-22daea-a1",
+      "status": "completed",
+      "config": {
+        "out_dir": "C:\\Users\\nkema\\OneDrive\\Desktop\\kestrel autonomics\\policies\\candidates\\run_20261129_045722_22daea\\cand-22daea-a1",
+        "kill_file": "C:\\Users\\nkema\\OneDrive\\Desktop\\kestrel autonomics\\experiments\\KILL_SWITCH",
+        "max_wall_s": 900,
+        "total_timesteps": 400000,
+        "n_envs": 8,
+        "seed": 4643,
+        "init_from": null,
+        "p_failure": 0.65,
+        "p_passed": 0.2,
+        "residual_penalty": 0.02,
+        "n_failure_scenarios": 11,
+        "n_regression_scenarios": 16,
+        "algorithm": "PPO (stable-baselines3)",
+        "parent_policy": "baseline-cpg-v1"
+      },
+      "result": {
+        "status": "completed",
+        "timesteps": 401408,
+        "wall_s": 401.4,
+        "n_envs": 8,
+        "model_path": "C:\\Users\\nkema\\OneDrive\\Desktop\\kestrel autonomics\\policies\\candidates\\run_20261129_045722_22daea\\cand-22daea-a1\\model.zip"
+      },
+      "duration_s": 422.7,
+      "curve": [
+        {
+          "timesteps": 4096,
+          "mean_return": 211.811,
+          "fall_rate": 0.583,
+          "t_wall_s": 3.7
+        },
+        {
+          "timesteps": 8192,
+          "mean_return": 231.743,
+          "fall_rate": 0.486,
+          "t_wall_s": 8.5
+        },
+        {
+          "timesteps": 12288,
+          "mean_return": 261.631,
+          "fall_rate": 0.42,
+          "t_wall_s": 12.4
+        },
+        {
+          "timesteps": 16384,
+          "mean_return": 273.604,
+          "fall_rate": 0.38,
+          "t_wall_s": 16.4
+        },
+        {
+          "timesteps": 20480,
+          "mean_return": 300.14,
+          "fall_rate": 0.3,
+          "t_wall_s": 20.4
+        },
+        {
+          "timesteps": 24576,
+          "mean_return": 306.441,
+          "fall_rate": 0.24,
+          "t_wall_s": 24.2
+        },
+        {
+          "timesteps": 28672,
+          "mean_return": 316.915,
+          "fall_rate": 0.2,
+          "t_wall_s": 28.2
+        },
+        {
+          "timesteps": 32768,
+          "mean_return": 317.518,
+          "fall_rate": 0.2,
+          "t_wall_s": 34.0
+        },
+        {
+          "timesteps": 36864,
+          "mean_return": 319.151,
+          "fall_rate": 0.24,
+          "t_wall_s": 37.8
+        },
+        {
+          "timesteps": 40960,
+          "mean_return": 291.965,
+          "fall_rate": 0.36,
+          "t_wall_s": 41.9
+        },
+        {
+          "timesteps": 45056,
+          "mean_return": 287.939,
+          "fall_rate": 0.38,
+          "t_wall_s": 46.8
+        },
+        {
+          "timesteps": 49152,
+          "mean_return": 300.145,
+          "fall_rate": 0.3,
+          "t_wall_s": 50.5
+        },
+        {
+          "timesteps": 53248,
+          "mean_return": 305.817,
+          "fall_rate": 0.28,
+          "t_wall_s": 54.3
+        },
+        {
+          "timesteps": 57344,
+          "mean_return": 318.082,
+          "fall_rate": 0.24,
+          "t_wall_s": 57.9
+        },
+        {
+          "timesteps": 61440,
+          "mean_return": 321.446,
+          "fall_rate": 0.24,
+          "t_wall_s": 61.7
+        },
+        {
+          "timesteps": 65536,
+          "mean_return": 336.078,
+          "fall_rate": 0.2,
+          "t_wall_s": 65.2
+        },
+        {
+          "timesteps": 69632,
+          "mean_return": 329.847,
+          "fall_rate": 0.2,
+          "t_wall_s": 68.8
+        },
+        {
+          "timesteps": 73728,
+          "mean_return": 310.982,
+          "fall_rate": 0.28,
+          "t_wall_s": 72.5
+        },
+        {
+          "timesteps": 77824,
+          "mean_return": 291.443,
+          "fall_rate": 0.38,
+          "t_wall_s": 76.2
+        },
+        {
+          "timesteps": 81920,
+          "mean_return": 297.706,
+          "fall_rate": 0.38,
+          "t_wall_s": 80.2
+        },
+        {
+          "timesteps": 86016,
+          "mean_return": 316.868,
+          "fall_rate": 0.32,
+          "t_wall_s": 83.7
+        },
+        {
+          "timesteps": 90112,
+          "mean_return": 328.851,
+          "fall_rate": 0.26,
+          "t_wall_s": 87.3
+        },
+        {
+          "timesteps": 94208,
+          "mean_return": 310.037,
+          "fall_rate": 0.32,
+          "t_wall_s": 90.7
+        },
+        {
+          "timesteps": 98304,
+          "mean_return": 299.872,
+          "fall_rate": 0.36,
+          "t_wall_s": 94.7
+        },
+        {
+          "timesteps": 102400,
+          "mean_return": 320.8,
+          "fall_rate": 0.28,
+          "t_wall_s": 98.1
+        },
+        {
+          "timesteps": 106496,
+          "mean_return": 355.803,
+          "fall_rate": 0.18,
+          "t_wall_s": 102.3
+        },
+        {
+          "timesteps": 110592,
+          "mean_return": 356.597,
+          "fall_rate": 0.18,
+          "t_wall_s": 106.4
+        },
+        {
+          "timesteps": 114688,
+          "mean_return": 339.728,
+          "fall_rate": 0.24,
+          "t_wall_s": 110.1
+        },
+        {
+          "timesteps": 118784,
+          "mean_return": 343.534,
+          "fall_rate": 0.22,
+          "t_wall_s": 114.7
+        },
+        {
+          "timesteps": 122880,
+          "mean_return": 331.572,
+          "fall_rate": 0.26,
+          "t_wall_s": 118.4
+        },
+        {
+          "timesteps": 126976,
+          "mean_return": 347.189,
+          "fall_rate": 0.18,
+          "t_wall_s": 123.2
+        },
+        {
+          "timesteps": 131072,
+          "mean_return": 331.255,
+          "fall_rate": 0.24,
+          "t_wall_s": 130.1
+        },
+        {
+          "timesteps": 135168,
+          "mean_return": 342.717,
+          "fall_rate": 0.22,
+          "t_wall_s": 135.1
+        },
+        {
+          "timesteps": 139264,
+          "mean_return": 335.292,
+          "fall_rate": 0.3,
+          "t_wall_s": 138.6
+        },
+        {
+          "timesteps": 143360,
+          "mean_return": 335.225,
+          "fall_rate": 0.3,
+          "t_wall_s": 141.9
+        },
+        {
+          "timesteps": 147456,
+          "mean_return": 352.676,
+          "fall_rate": 0.24,
+          "t_wall_s": 145.3
+        },
+        {
+          "timesteps": 151552,
+          "mean_return": 355.591,
+          "fall_rate": 0.22,
+          "t_wall_s": 148.9
+        },
+        {
+          "timesteps": 155648,
+          "mean_return": 363.23,
+          "fall_rate": 0.18,
+          "t_wall_s": 152.7
+        },
+        {
+          "timesteps": 159744,
+          "mean_return": 357.324,
+          "fall_rate": 0.2,
+          "t_wall_s": 156.5
+        },
+        {
+          "timesteps": 163840,
+          "mean_return": 356.21,
+          "fall_rate": 0.2,
+          "t_wall_s": 160.3
+        },
+        {
+          "timesteps": 167936,
+          "mean_return": 358.368,
+          "fall_rate": 0.2,
+          "t_wall_s": 163.6
+        },
+        {
+          "timesteps": 172032,
+          "mean_return": 359.782,
+          "fall_rate": 0.2,
+          "t_wall_s": 167.4
+        },
+        {
+          "timesteps": 176128,
+          "mean_return": 365.958,
+          "fall_rate": 0.16,
+          "t_wall_s": 171.3
+        },
+        {
+          "timesteps": 180224,
+          "mean_return": 370.506,
+          "fall_rate": 0.16,
+          "t_wall_s": 175.1
+        },
+        {
+          "timesteps": 184320,
+          "mean_return": 362.684,
+          "fall_rate": 0.18,
+          "t_wall_s": 178.9
+        },
+        {
+          "timesteps": 188416,
+          "mean_return": 362.098,
+          "fall_rate": 0.2,
+          "t_wall_s": 182.5
+        },
+        {
+          "timesteps": 192512,
+          "mean_return": 358.028,
+          "fall_rate": 0.2,
+          "t_wall_s": 187.4
+        },
+        {
+          "timesteps": 196608,
+          "mean_return": 359.544,
+          "fall_rate": 0.22,
+          "t_wall_s": 191.6
+        },
+        {
+          "timesteps": 200704,
+          "mean_return": 366.37,
+          "fall_rate": 0.2,
+          "t_wall_s": 195.9
+        },
+        {
+          "timesteps": 204800,
+          "mean_return": 370.207,
+          "fall_rate": 0.2,
+          "t_wall_s": 199.9
+        },
+        {
+          "timesteps": 208896,
+          "mean_return": 363.585,
+          "fall_rate": 0.22,
+          "t_wall_s": 203.5
+        },
+        {
+          "timesteps": 212992,
+          "mean_return": 351.78,
+          "fall_rate": 0.26,
+          "t_wall_s": 207.1
+        },
+        {
+          "timesteps": 217088,
+          "mean_return": 352.381,
+          "fall_rate": 0.26,
+          "t_wall_s": 210.7
+        },
+        {
+          "timesteps": 221184,
+          "mean_return": 359.511,
+          "fall_rate": 0.22,
+          "t_wall_s": 214.2
+        },
+        {
+          "timesteps": 225280,
+          "mean_return": 358.576,
+          "fall_rate": 0.22,
+          "t_wall_s": 217.7
+        },
+        {
+          "timesteps": 229376,
+          "mean_return": 368.443,
+          "fall_rate": 0.22,
+          "t_wall_s": 221.6
+        },
+        {
+          "timesteps": 233472,
+          "mean_return": 376.918,
+          "fall_rate": 0.2,
+          "t_wall_s": 225.2
+        },
+        {
+          "timesteps": 237568,
+          "mean_return": 371.189,
+          "fall_rate": 0.24,
+          "t_wall_s": 228.7
+        },
+        {
+          "timesteps": 241664,
+          "mean_return": 369.428,
+          "fall_rate": 0.22,
+          "t_wall_s": 232.4
+        },
+        {
+          "timesteps": 245760,
+          "mean_return": 339.656,
+          "fall_rate": 0.34,
+          "t_wall_s": 236.3
+        },
+        {
+          "timesteps": 249856,
+          "mean_return": 358.52,
+          "fall_rate": 0.26,
+          "t_wall_s": 240.2
+        },
+        {
+          "timesteps": 253952,
+          "mean_return": 355.4,
+          "fall_rate": 0.28,
+          "t_wall_s": 243.7
+        },
+        {
+          "timesteps": 258048,
+          "mean_return": 374.301,
+          "fall_rate": 0.22,
+          "t_wall_s": 247.5
+        },
+        {
+          "timesteps": 262144,
+          "mean_return": 348.858,
+          "fall_rate": 0.3,
+          "t_wall_s": 251.1
+        },
+        {
+          "timesteps": 266240,
+          "mean_return": 337.894,
+          "fall_rate": 0.32,
+          "t_wall_s": 254.6
+        },
+        {
+          "timesteps": 270336,
+          "mean_return": 350.52,
+          "fall_rate": 0.26,
+          "t_wall_s": 258.3
+        },
+        {
+          "timesteps": 274432,
+          "mean_return": 359.86,
+          "fall_rate": 0.24,
+          "t_wall_s": 262.1
+        },
+        {
+          "timesteps": 278528,
+          "mean_return": 383.785,
+          "fall_rate": 0.16,
+          "t_wall_s": 266.9
+        },
+        {
+          "timesteps": 282624,
+          "mean_return": 371.773,
+          "fall_rate": 0.18,
+          "t_wall_s": 271.0
+        },
+        {
+          "timesteps": 286720,
+          "mean_return": 377.888,
+          "fall_rate": 0.16,
+          "t_wall_s": 275.3
+        },
+        {
+          "timesteps": 290816,
+          "mean_return": 360.433,
+          "fall_rate": 0.26,
+          "t_wall_s": 279.4
+        },
+        {
+          "timesteps": 294912,
+          "mean_return": 359.09,
+          "fall_rate": 0.28,
+          "t_wall_s": 284.7
+        },
+        {
+          "timesteps": 299008,
+          "mean_return": 367.082,
+          "fall_rate": 0.24,
+          "t_wall_s": 289.1
+        },
+        {
+          "timesteps": 303104,
+          "mean_return": 365.756,
+          "fall_rate": 0.22,
+          "t_wall_s": 293.3
+        },
+        {
+          "timesteps": 307200,
+          "mean_return": 357.42,
+          "fall_rate": 0.26,
+          "t_wall_s": 297.3
+        },
+        {
+          "timesteps": 311296,
+          "mean_return": 365.57,
+          "fall_rate": 0.22,
+          "t_wall_s": 301.5
+        },
+        {
+          "timesteps": 315392,
+          "mean_return": 360.474,
+          "fall_rate": 0.22,
+          "t_wall_s": 306.2
+        },
+        {
+          "timesteps": 319488,
+          "mean_return": 351.67,
+          "fall_rate": 0.24,
+          "t_wall_s": 310.6
+        },
+        {
+          "timesteps": 323584,
+          "mean_return": 349.665,
+          "fall_rate": 0.26,
+          "t_wall_s": 314.8
+        },
+        {
+          "timesteps": 327680,
+          "mean_return": 348.513,
+          "fall_rate": 0.28,
+          "t_wall_s": 318.3
+        },
+        {
+          "timesteps": 331776,
+          "mean_return": 345.773,
+          "fall_rate": 0.26,
+          "t_wall_s": 323.3
+        },
+        {
+          "timesteps": 335872,
+          "mean_return": 347.811,
+          "fall_rate": 0.22,
+          "t_wall_s": 328.7
+        },
+        {
+          "timesteps": 339968,
+          "mean_return": 351.831,
+          "fall_rate": 0.18,
+          "t_wall_s": 333.3
+        },
+        {
+          "timesteps": 344064,
+          "mean_return": 352.274,
+          "fall_rate": 0.2,
+          "t_wall_s": 339.6
+        },
+        {
+          "timesteps": 348160,
+          "mean_return": 333.524,
+          "fall_rate": 0.26,
+          "t_wall_s": 345.1
+        },
+        {
+          "timesteps": 352256,
+          "mean_return": 335.318,
+          "fall_rate": 0.24,
+          "t_wall_s": 350.2
+        },
+        {
+          "timesteps": 356352,
+          "mean_return": 318.219,
+          "fall_rate": 0.3,
+          "t_wall_s": 354.1
+        },
+        {
+          "timesteps": 360448,
+          "mean_return": 322.716,
+          "fall_rate": 0.28,
+          "t_wall_s": 358.1
+        },
+        {
+          "timesteps": 364544,
+          "mean_return": 330.229,
+          "fall_rate": 0.28,
+          "t_wall_s": 361.6
+        },
+        {
+          "timesteps": 368640,
+          "mean_return": 353.032,
+          "fall_rate": 0.22,
+          "t_wall_s": 366.5
+        },
+        {
+          "timesteps": 372736,
+          "mean_return": 338.851,
+          "fall_rate": 0.26,
+          "t_wall_s": 370.1
+        },
+        {
+          "timesteps": 376832,
+          "mean_return": 336.082,
+          "fall_rate": 0.28,
+          "t_wall_s": 374.2
+        },
+        {
+          "timesteps": 380928,
+          "mean_return": 351.658,
+          "fall_rate": 0.22,
+          "t_wall_s": 378.7
+        },
+        {
+          "timesteps": 385024,
+          "mean_return": 375.067,
+          "fall_rate": 0.18,
+          "t_wall_s": 382.5
+        },
+        {
+          "timesteps": 389120,
+          "mean_return": 367.577,
+          "fall_rate": 0.22,
+          "t_wall_s": 386.6
+        },
+        {
+          "timesteps": 393216,
+          "mean_return": 348.995,
+          "fall_rate": 0.32,
+          "t_wall_s": 390.5
+        },
+        {
+          "timesteps": 397312,
+          "mean_return": 329.502,
+          "fall_rate": 0.36,
+          "t_wall_s": 394.1
+        },
+        {
+          "timesteps": 401408,
+          "mean_return": 339.209,
+          "fall_rate": 0.3,
+          "t_wall_s": 397.8
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "policy_version": "cand-22daea-a2",
+      "status": "completed",
+      "config": {
+        "out_dir": "C:\\Users\\nkema\\OneDrive\\Desktop\\kestrel autonomics\\policies\\candidates\\run_20261129_045722_22daea\\cand-22daea-a2",
+        "kill_file": "C:\\Users\\nkema\\OneDrive\\Desktop\\kestrel autonomics\\experiments\\KILL_SWITCH",
+        "max_wall_s": 900,
+        "total_timesteps": 400000,
+        "n_envs": 8,
+        "seed": 4644,
+        "init_from": "C:\\Users\\nkema\\OneDrive\\Desktop\\kestrel autonomics\\policies\\candidates\\run_20261129_045722_22daea\\cand-22daea-a1\\model.zip",
+        "p_failure": 0.45,
+        "p_passed": 0.35,
+        "residual_penalty": 0.08,
+        "n_failure_scenarios": 11,
+        "n_regression_scenarios": 16,
+        "algorithm": "PPO (stable-baselines3)",
+        "parent_policy": "cand-22daea-a1"
+      },
+      "result": {
+        "status": "completed",
+        "timesteps": 401408,
+        "wall_s": 318.5,
+        "n_envs": 8,
+        "model_path": "C:\\Users\\nkema\\OneDrive\\Desktop\\kestrel autonomics\\policies\\candidates\\run_20261129_045722_22daea\\cand-22daea-a2\\model.zip"
+      },
+      "duration_s": 338.5,
+      "curve": [
+        {
+          "timesteps": 4096,
+          "mean_return": 309.486,
+          "fall_rate": 0.364,
+          "t_wall_s": 3.1
+        },
+        {
+          "timesteps": 8192,
+          "mean_return": 356.503,
+          "fall_rate": 0.185,
+          "t_wall_s": 6.6
+        },
+        {
+          "timesteps": 12288,
+          "mean_return": 361.629,
+          "fall_rate": 0.159,
+          "t_wall_s": 10.3
+        },
+        {
+          "timesteps": 16384,
+          "mean_return": 376.767,
+          "fall_rate": 0.12,
+          "t_wall_s": 15.0
+        },
+        {
+          "timesteps": 20480,
+          "mean_return": 361.997,
+          "fall_rate": 0.18,
+          "t_wall_s": 18.9
+        },
+        {
+          "timesteps": 24576,
+          "mean_return": 362.909,
+          "fall_rate": 0.2,
+          "t_wall_s": 22.4
+        },
+        {
+          "timesteps": 28672,
+          "mean_return": 366.172,
+          "fall_rate": 0.18,
+          "t_wall_s": 25.8
+        },
+        {
+          "timesteps": 32768,
+          "mean_return": 376.013,
+          "fall_rate": 0.14,
+          "t_wall_s": 30.1
+        },
+        {
+          "timesteps": 36864,
+          "mean_return": 375.524,
+          "fall_rate": 0.12,
+          "t_wall_s": 33.9
+        },
+        {
+          "timesteps": 40960,
+          "mean_return": 358.688,
+          "fall_rate": 0.18,
+          "t_wall_s": 36.8
+        },
+        {
+          "timesteps": 45056,
+          "mean_return": 353.606,
+          "fall_rate": 0.18,
+          "t_wall_s": 40.2
+        },
+        {
+          "timesteps": 49152,
+          "mean_return": 343.164,
+          "fall_rate": 0.22,
+          "t_wall_s": 43.4
+        },
+        {
+          "timesteps": 53248,
+          "mean_return": 357.211,
+          "fall_rate": 0.18,
+          "t_wall_s": 47.1
+        },
+        {
+          "timesteps": 57344,
+          "mean_return": 352.292,
+          "fall_rate": 0.18,
+          "t_wall_s": 50.4
+        },
+        {
+          "timesteps": 61440,
+          "mean_return": 371.9,
+          "fall_rate": 0.14,
+          "t_wall_s": 53.5
+        },
+        {
+          "timesteps": 65536,
+          "mean_return": 363.404,
+          "fall_rate": 0.2,
+          "t_wall_s": 56.5
+        },
+        {
+          "timesteps": 69632,
+          "mean_return": 357.543,
+          "fall_rate": 0.24,
+          "t_wall_s": 59.7
+        },
+        {
+          "timesteps": 73728,
+          "mean_return": 348.257,
+          "fall_rate": 0.26,
+          "t_wall_s": 62.5
+        },
+        {
+          "timesteps": 77824,
+          "mean_return": 325.231,
+          "fall_rate": 0.3,
+          "t_wall_s": 65.4
+        },
+        {
+          "timesteps": 81920,
+          "mean_return": 316.87,
+          "fall_rate": 0.34,
+          "t_wall_s": 68.6
+        },
+        {
+          "timesteps": 86016,
+          "mean_return": 339.258,
+          "fall_rate": 0.28,
+          "t_wall_s": 71.7
+        },
+        {
+          "timesteps": 90112,
+          "mean_return": 362.078,
+          "fall_rate": 0.22,
+          "t_wall_s": 75.6
+        },
+        {
+          "timesteps": 94208,
+          "mean_return": 394.929,
+          "fall_rate": 0.12,
+          "t_wall_s": 80.9
+        },
+        {
+          "timesteps": 98304,
+          "mean_return": 391.695,
+          "fall_rate": 0.14,
+          "t_wall_s": 84.1
+        },
+        {
+          "timesteps": 102400,
+          "mean_return": 390.779,
+          "fall_rate": 0.14,
+          "t_wall_s": 86.8
+        },
+        {
+          "timesteps": 106496,
+          "mean_return": 386.992,
+          "fall_rate": 0.14,
+          "t_wall_s": 90.1
+        },
+        {
+          "timesteps": 110592,
+          "mean_return": 394.352,
+          "fall_rate": 0.12,
+          "t_wall_s": 92.9
+        },
+        {
+          "timesteps": 114688,
+          "mean_return": 376.816,
+          "fall_rate": 0.18,
+          "t_wall_s": 95.8
+        },
+        {
+          "timesteps": 118784,
+          "mean_return": 374.481,
+          "fall_rate": 0.22,
+          "t_wall_s": 98.6
+        },
+        {
+          "timesteps": 122880,
+          "mean_return": 345.859,
+          "fall_rate": 0.3,
+          "t_wall_s": 101.4
+        },
+        {
+          "timesteps": 126976,
+          "mean_return": 380.554,
+          "fall_rate": 0.18,
+          "t_wall_s": 104.1
+        },
+        {
+          "timesteps": 131072,
+          "mean_return": 398.38,
+          "fall_rate": 0.1,
+          "t_wall_s": 106.7
+        },
+        {
+          "timesteps": 135168,
+          "mean_return": 421.35,
+          "fall_rate": 0.04,
+          "t_wall_s": 109.5
+        },
+        {
+          "timesteps": 139264,
+          "mean_return": 405.744,
+          "fall_rate": 0.12,
+          "t_wall_s": 112.3
+        },
+        {
+          "timesteps": 143360,
+          "mean_return": 407.707,
+          "fall_rate": 0.12,
+          "t_wall_s": 115.5
+        },
+        {
+          "timesteps": 147456,
+          "mean_return": 401.0,
+          "fall_rate": 0.14,
+          "t_wall_s": 118.4
+        },
+        {
+          "timesteps": 151552,
+          "mean_return": 410.223,
+          "fall_rate": 0.1,
+          "t_wall_s": 121.5
+        },
+        {
+          "timesteps": 155648,
+          "mean_return": 415.084,
+          "fall_rate": 0.08,
+          "t_wall_s": 124.6
+        },
+        {
+          "timesteps": 159744,
+          "mean_return": 413.538,
+          "fall_rate": 0.1,
+          "t_wall_s": 129.5
+        },
+        {
+          "timesteps": 163840,
+          "mean_return": 421.248,
+          "fall_rate": 0.08,
+          "t_wall_s": 132.4
+        },
+        {
+          "timesteps": 167936,
+          "mean_return": 430.946,
+          "fall_rate": 0.06,
+          "t_wall_s": 135.4
+        },
+        {
+          "timesteps": 172032,
+          "mean_return": 439.308,
+          "fall_rate": 0.02,
+          "t_wall_s": 138.2
+        },
+        {
+          "timesteps": 176128,
+          "mean_return": 433.574,
+          "fall_rate": 0.04,
+          "t_wall_s": 141.1
+        },
+        {
+          "timesteps": 180224,
+          "mean_return": 411.654,
+          "fall_rate": 0.12,
+          "t_wall_s": 147.1
+        },
+        {
+          "timesteps": 184320,
+          "mean_return": 398.745,
+          "fall_rate": 0.16,
+          "t_wall_s": 150.3
+        },
+        {
+          "timesteps": 188416,
+          "mean_return": 391.088,
+          "fall_rate": 0.2,
+          "t_wall_s": 153.1
+        },
+        {
+          "timesteps": 192512,
+          "mean_return": 408.06,
+          "fall_rate": 0.14,
+          "t_wall_s": 156.9
+        },
+        {
+          "timesteps": 196608,
+          "mean_return": 421.432,
+          "fall_rate": 0.08,
+          "t_wall_s": 160.1
+        },
+        {
+          "timesteps": 200704,
+          "mean_return": 432.085,
+          "fall_rate": 0.04,
+          "t_wall_s": 163.6
+        },
+        {
+          "timesteps": 204800,
+          "mean_return": 433.266,
+          "fall_rate": 0.02,
+          "t_wall_s": 166.9
+        },
+        {
+          "timesteps": 208896,
+          "mean_return": 427.925,
+          "fall_rate": 0.06,
+          "t_wall_s": 169.8
+        },
+        {
+          "timesteps": 212992,
+          "mean_return": 434.913,
+          "fall_rate": 0.04,
+          "t_wall_s": 172.5
+        },
+        {
+          "timesteps": 217088,
+          "mean_return": 424.66,
+          "fall_rate": 0.08,
+          "t_wall_s": 175.3
+        },
+        {
+          "timesteps": 221184,
+          "mean_return": 421.373,
+          "fall_rate": 0.1,
+          "t_wall_s": 178.2
+        },
+        {
+          "timesteps": 225280,
+          "mean_return": 431.199,
+          "fall_rate": 0.06,
+          "t_wall_s": 181.4
+        },
+        {
+          "timesteps": 229376,
+          "mean_return": 425.259,
+          "fall_rate": 0.08,
+          "t_wall_s": 184.4
+        },
+        {
+          "timesteps": 233472,
+          "mean_return": 424.239,
+          "fall_rate": 0.08,
+          "t_wall_s": 187.4
+        },
+        {
+          "timesteps": 237568,
+          "mean_return": 412.373,
+          "fall_rate": 0.14,
+          "t_wall_s": 190.1
+        },
+        {
+          "timesteps": 241664,
+          "mean_return": 419.993,
+          "fall_rate": 0.12,
+          "t_wall_s": 192.7
+        },
+        {
+          "timesteps": 245760,
+          "mean_return": 423.057,
+          "fall_rate": 0.12,
+          "t_wall_s": 195.7
+        },
+        {
+          "timesteps": 249856,
+          "mean_return": 434.251,
+          "fall_rate": 0.08,
+          "t_wall_s": 198.1
+        },
+        {
+          "timesteps": 253952,
+          "mean_return": 432.216,
+          "fall_rate": 0.08,
+          "t_wall_s": 201.1
+        },
+        {
+          "timesteps": 258048,
+          "mean_return": 446.218,
+          "fall_rate": 0.04,
+          "t_wall_s": 203.7
+        },
+        {
+          "timesteps": 262144,
+          "mean_return": 447.497,
+          "fall_rate": 0.02,
+          "t_wall_s": 206.3
+        },
+        {
+          "timesteps": 266240,
+          "mean_return": 444.177,
+          "fall_rate": 0.04,
+          "t_wall_s": 209.4
+        },
+        {
+          "timesteps": 270336,
+          "mean_return": 437.762,
+          "fall_rate": 0.06,
+          "t_wall_s": 213.0
+        },
+        {
+          "timesteps": 274432,
+          "mean_return": 431.532,
+          "fall_rate": 0.1,
+          "t_wall_s": 216.0
+        },
+        {
+          "timesteps": 278528,
+          "mean_return": 438.5,
+          "fall_rate": 0.08,
+          "t_wall_s": 219.3
+        },
+        {
+          "timesteps": 282624,
+          "mean_return": 427.493,
+          "fall_rate": 0.12,
+          "t_wall_s": 222.2
+        },
+        {
+          "timesteps": 286720,
+          "mean_return": 432.574,
+          "fall_rate": 0.1,
+          "t_wall_s": 225.4
+        },
+        {
+          "timesteps": 290816,
+          "mean_return": 412.246,
+          "fall_rate": 0.16,
+          "t_wall_s": 228.3
+        },
+        {
+          "timesteps": 294912,
+          "mean_return": 414.426,
+          "fall_rate": 0.14,
+          "t_wall_s": 231.2
+        },
+        {
+          "timesteps": 299008,
+          "mean_return": 402.686,
+          "fall_rate": 0.18,
+          "t_wall_s": 234.2
+        },
+        {
+          "timesteps": 303104,
+          "mean_return": 400.974,
+          "fall_rate": 0.18,
+          "t_wall_s": 236.8
+        },
+        {
+          "timesteps": 307200,
+          "mean_return": 413.578,
+          "fall_rate": 0.14,
+          "t_wall_s": 239.6
+        },
+        {
+          "timesteps": 311296,
+          "mean_return": 430.894,
+          "fall_rate": 0.1,
+          "t_wall_s": 242.6
+        },
+        {
+          "timesteps": 315392,
+          "mean_return": 440.429,
+          "fall_rate": 0.08,
+          "t_wall_s": 246.3
+        },
+        {
+          "timesteps": 319488,
+          "mean_return": 439.438,
+          "fall_rate": 0.08,
+          "t_wall_s": 249.9
+        },
+        {
+          "timesteps": 323584,
+          "mean_return": 445.111,
+          "fall_rate": 0.06,
+          "t_wall_s": 253.5
+        },
+        {
+          "timesteps": 327680,
+          "mean_return": 422.305,
+          "fall_rate": 0.12,
+          "t_wall_s": 257.8
+        },
+        {
+          "timesteps": 331776,
+          "mean_return": 412.056,
+          "fall_rate": 0.16,
+          "t_wall_s": 260.6
+        },
+        {
+          "timesteps": 335872,
+          "mean_return": 382.02,
+          "fall_rate": 0.22,
+          "t_wall_s": 263.3
+        },
+        {
+          "timesteps": 339968,
+          "mean_return": 409.636,
+          "fall_rate": 0.14,
+          "t_wall_s": 266.1
+        },
+        {
+          "timesteps": 344064,
+          "mean_return": 425.344,
+          "fall_rate": 0.06,
+          "t_wall_s": 269.0
+        },
+        {
+          "timesteps": 348160,
+          "mean_return": 414.666,
+          "fall_rate": 0.12,
+          "t_wall_s": 271.9
+        },
+        {
+          "timesteps": 352256,
+          "mean_return": 418.617,
+          "fall_rate": 0.1,
+          "t_wall_s": 274.9
+        },
+        {
+          "timesteps": 356352,
+          "mean_return": 412.764,
+          "fall_rate": 0.1,
+          "t_wall_s": 277.5
+        },
+        {
+          "timesteps": 360448,
+          "mean_return": 425.705,
+          "fall_rate": 0.08,
+          "t_wall_s": 280.5
+        },
+        {
+          "timesteps": 364544,
+          "mean_return": 420.495,
+          "fall_rate": 0.1,
+          "t_wall_s": 284.4
+        },
+        {
+          "timesteps": 368640,
+          "mean_return": 409.613,
+          "fall_rate": 0.14,
+          "t_wall_s": 287.6
+        },
+        {
+          "timesteps": 372736,
+          "mean_return": 411.027,
+          "fall_rate": 0.12,
+          "t_wall_s": 290.7
+        },
+        {
+          "timesteps": 376832,
+          "mean_return": 413.665,
+          "fall_rate": 0.1,
+          "t_wall_s": 294.4
+        },
+        {
+          "timesteps": 380928,
+          "mean_return": 425.398,
+          "fall_rate": 0.08,
+          "t_wall_s": 297.7
+        },
+        {
+          "timesteps": 385024,
+          "mean_return": 428.269,
+          "fall_rate": 0.08,
+          "t_wall_s": 301.2
+        },
+        {
+          "timesteps": 389120,
+          "mean_return": 420.988,
+          "fall_rate": 0.14,
+          "t_wall_s": 304.0
+        },
+        {
+          "timesteps": 393216,
+          "mean_return": 417.023,
+          "fall_rate": 0.16,
+          "t_wall_s": 308.0
+        },
+        {
+          "timesteps": 397312,
+          "mean_return": 419.791,
+          "fall_rate": 0.14,
+          "t_wall_s": 312.5
+        },
+        {
+          "timesteps": 401408,
+          "mean_return": 436.256,
+          "fall_rate": 0.1,
+          "t_wall_s": 316.3
+        }
+      ]
+    }
+  ],
+  "verification": [
+    {
+      "passed": false,
+      "checks": [
+        {
+          "name": "failure_suite_improvement",
+          "detail": "pass rate on target+variants 0% -> 32% (need +25%)",
+          "passed": true
+        },
+        {
+          "name": "nominal_no_degradation",
+          "detail": "nominal all-pass baseline=True candidate=False; distance ratio 0.57 (need >= 0.85)",
+          "passed": false
+        },
+        {
+          "name": "regression_suite",
+          "detail": "13/16 previously-passing scenarios now fail (81%, max 10%)",
+          "passed": false
+        },
+        {
+          "name": "no_invalid_states",
+          "detail": "candidate produced no non-finite physics states",
+          "passed": true
+        }
+      ],
+      "suites": {
+        "target": {
+          "n": 11,
+          "baseline_pass_rate": 0.0,
+          "candidate_pass_rate": 0.2727272727272727,
+          "baseline_falls": 7,
+          "candidate_falls": 8,
+          "baseline_mean_distance": 0.785,
+          "candidate_mean_distance": 1.434,
+          "baseline_mean_max_tilt": 118.88,
+          "candidate_mean_max_tilt": 114.3,
+          "fixed": 3,
+          "broken": 0,
+          "mcnemar_p": 0.25
+        },
+        "variants": {
+          "n": 11,
+          "baseline_pass_rate": 0.0,
+          "candidate_pass_rate": 0.36363636363636365,
+          "baseline_falls": 7,
+          "candidate_falls": 7,
+          "baseline_mean_distance": 0.802,
+          "candidate_mean_distance": 1.599,
+          "baseline_mean_max_tilt": 118.43,
+          "candidate_mean_max_tilt": 97.51,
+          "fixed": 4,
+          "broken": 0,
+          "mcnemar_p": 0.125
+        },
+        "nominal": {
+          "n": 3,
+          "baseline_pass_rate": 1.0,
+          "candidate_pass_rate": 0.0,
+          "baseline_falls": 0,
+          "candidate_falls": 3,
+          "baseline_mean_distance": 3.135,
+          "candidate_mean_distance": 1.781,
+          "baseline_mean_max_tilt": 13.19,
+          "candidate_mean_max_tilt": 156.09,
+          "fixed": 0,
+          "broken": 3,
+          "mcnemar_p": 0.25
+        },
+        "regression": {
+          "n": 16,
+          "baseline_pass_rate": 1.0,
+          "candidate_pass_rate": 0.1875,
+          "baseline_falls": 0,
+          "candidate_falls": 13,
+          "baseline_mean_distance": 2.771,
+          "candidate_mean_distance": 2.496,
+          "baseline_mean_max_tilt": 19.47,
+          "candidate_mean_max_tilt": 121.78,
+          "fixed": 0,
+          "broken": 13,
+          "mcnemar_p": 0.00024
+        },
+        "holdout": {
+          "n": 8,
+          "baseline_pass_rate": 0.375,
+          "candidate_pass_rate": 0.125,
+          "baseline_falls": 3,
+          "candidate_falls": 7,
+          "baseline_mean_distance": 1.805,
+          "candidate_mean_distance": 1.919,
+          "baseline_mean_max_tilt": 77.33,
+          "candidate_mean_max_tilt": 141.33,
+          "fixed": 1,
+          "broken": 3,
+          "mcnemar_p": 0.625
+        }
+      },
+      "failure_suite": {
+        "baseline_pass_rate": 0.0,
+        "candidate_pass_rate": 0.3181818181818182,
+        "n": 22
+      },
+      "candidate": "cand-22daea-a1",
+      "baseline": "baseline-cpg-v1",
+      "attempt": 1
+    },
+    {
+      "passed": false,
+      "checks": [
+        {
+          "name": "failure_suite_improvement",
+          "detail": "pass rate on target+variants 0% -> 55% (need +25%)",
+          "passed": true
+        },
+        {
+          "name": "nominal_no_degradation",
+          "detail": "nominal all-pass baseline=True candidate=False; distance ratio 0.92 (need >= 0.85)",
+          "passed": false
+        },
+        {
+          "name": "regression_suite",
+          "detail": "8/16 previously-passing scenarios now fail (50%, max 10%)",
+          "passed": false
+        },
+        {
+          "name": "no_invalid_states",
+          "detail": "candidate produced no non-finite physics states",
+          "passed": true
+        }
+      ],
+      "suites": {
+        "target": {
+          "n": 11,
+          "baseline_pass_rate": 0.0,
+          "candidate_pass_rate": 0.5454545454545454,
+          "baseline_falls": 7,
+          "candidate_falls": 5,
+          "baseline_mean_distance": 0.785,
+          "candidate_mean_distance": 2.95,
+          "baseline_mean_max_tilt": 118.88,
+          "candidate_mean_max_tilt": 83.2,
+          "fixed": 6,
+          "broken": 0,
+          "mcnemar_p": 0.03125
+        },
+        "variants": {
+          "n": 11,
+          "baseline_pass_rate": 0.0,
+          "candidate_pass_rate": 0.5454545454545454,
+          "baseline_falls": 7,
+          "candidate_falls": 4,
+          "baseline_mean_distance": 0.802,
+          "candidate_mean_distance": 2.981,
+          "baseline_mean_max_tilt": 118.43,
+          "candidate_mean_max_tilt": 69.17,
+          "fixed": 6,
+          "broken": 0,
+          "mcnemar_p": 0.03125
+        },
+        "nominal": {
+          "n": 3,
+          "baseline_pass_rate": 1.0,
+          "candidate_pass_rate": 0.0,
+          "baseline_falls": 0,
+          "candidate_falls": 3,
+          "baseline_mean_distance": 3.135,
+          "candidate_mean_distance": 2.876,
+          "baseline_mean_max_tilt": 13.19,
+          "candidate_mean_max_tilt": 145.45,
+          "fixed": 0,
+          "broken": 3,
+          "mcnemar_p": 0.25
+        },
+        "regression": {
+          "n": 16,
+          "baseline_pass_rate": 1.0,
+          "candidate_pass_rate": 0.5,
+          "baseline_falls": 0,
+          "candidate_falls": 8,
+          "baseline_mean_distance": 2.771,
+          "candidate_mean_distance": 3.432,
+          "baseline_mean_max_tilt": 19.47,
+          "candidate_mean_max_tilt": 70.24,
+          "fixed": 0,
+          "broken": 8,
+          "mcnemar_p": 0.00781
+        },
+        "holdout": {
+          "n": 8,
+          "baseline_pass_rate": 0.375,
+          "candidate_pass_rate": 0.5,
+          "baseline_falls": 3,
+          "candidate_falls": 4,
+          "baseline_mean_distance": 1.805,
+          "candidate_mean_distance": 3.017,
+          "baseline_mean_max_tilt": 77.33,
+          "candidate_mean_max_tilt": 75.63,
+          "fixed": 2,
+          "broken": 1,
+          "mcnemar_p": 1.0
+        }
+      },
+      "failure_suite": {
+        "baseline_pass_rate": 0.0,
+        "candidate_pass_rate": 0.5454545454545454,
+        "n": 22
+      },
+      "candidate": "cand-22daea-a2",
+      "baseline": "baseline-cpg-v1",
+      "attempt": 2
+    }
+  ],
+  "comparisons": [
+    {
+      "case_id": "T0",
+      "suite": "target",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 148.0,
+            "direction_deg": 90.0,
+            "start_s": 4.837,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1035,
+        "label": "verify:target"
+      },
+      "description": "push 148N@90deg t=4.84s/0.15s",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 1.733,
+        "max_tilt_deg": 179.99,
+        "fell": true,
+        "fall_time_s": 5.339999999999855,
+        "recovered": false,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_050449_1c7a7b.json",
+        "_experiment_id": "exp_20261129_050449_1c7a7b"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.728,
+        "max_tilt_deg": 18.2,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_051105_a4fbae.json",
+        "_experiment_id": "exp_20261129_051105_a4fbae"
+      }
+    },
+    {
+      "case_id": "T0v0",
+      "suite": "variants",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 148.0,
+            "direction_deg": 90.0,
+            "start_s": 4.837,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 50000,
+        "label": "verify:variant"
+      },
+      "description": "push 148N@90deg t=4.84s/0.15s",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 1.74,
+        "max_tilt_deg": 180.0,
+        "fell": true,
+        "fall_time_s": 5.339999999999855,
+        "recovered": false,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050449_04b0b2"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.657,
+        "max_tilt_deg": 19.39,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_6c27bf"
+      }
+    },
+    {
+      "case_id": "T1",
+      "suite": "target",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 167.4,
+            "direction_deg": 90.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1032,
+        "label": "verify:target"
+      },
+      "description": "push 167N@90deg t=2.00s/0.15s",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 0.288,
+        "max_tilt_deg": 178.81,
+        "fell": true,
+        "fall_time_s": 2.760000000000002,
+        "recovered": false,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_050449_788926.json",
+        "_experiment_id": "exp_20261129_050449_788926"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 4.448,
+        "max_tilt_deg": 23.49,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_051105_4b4ebd.json",
+        "_experiment_id": "exp_20261129_051105_4b4ebd"
+      }
+    },
+    {
+      "case_id": "T1v0",
+      "suite": "variants",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 167.4,
+            "direction_deg": 90.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 50097,
+        "label": "verify:variant"
+      },
+      "description": "push 167N@90deg t=2.00s/0.15s",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 0.355,
+        "max_tilt_deg": 179.99,
+        "fell": true,
+        "fall_time_s": 2.740000000000002,
+        "recovered": false,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050449_c99468"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 2.593,
+        "max_tilt_deg": 27.47,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_2b988f"
+      }
+    },
+    {
+      "case_id": "T2",
+      "suite": "target",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 184.0,
+            "direction_deg": 90.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 500,
+        "label": "verify:target"
+      },
+      "description": "push 184N@90deg t=2.00s/0.15s",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 0.342,
+        "max_tilt_deg": 180.0,
+        "fell": true,
+        "fall_time_s": 2.540000000000002,
+        "recovered": false,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_050449_eb40b2.json",
+        "_experiment_id": "exp_20261129_050449_eb40b2"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 1.331,
+        "max_tilt_deg": 179.44,
+        "fell": true,
+        "fall_time_s": 2.520000000000002,
+        "recovered": false,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_051105_c9c3a8.json",
+        "_experiment_id": "exp_20261129_051105_c9c3a8"
+      }
+    },
+    {
+      "case_id": "T2v0",
+      "suite": "variants",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 184.0,
+            "direction_deg": 90.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 50194,
+        "label": "verify:variant"
+      },
+      "description": "push 184N@90deg t=2.00s/0.15s",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 0.385,
+        "max_tilt_deg": 179.91,
+        "fell": true,
+        "fall_time_s": 2.540000000000002,
+        "recovered": false,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050449_ae0e21"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 1.301,
+        "max_tilt_deg": 179.8,
+        "fell": true,
+        "fall_time_s": 2.580000000000002,
+        "recovered": false,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_74a94e"
+      }
+    },
+    {
+      "case_id": "T3",
+      "suite": "target",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 220.0,
+            "direction_deg": 270.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1011,
+        "label": "verify:target"
+      },
+      "description": "push 220N@270deg t=2.00s/0.15s",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": -0.076,
+        "max_tilt_deg": 153.83,
+        "fell": true,
+        "fall_time_s": 2.3000000000000016,
+        "recovered": false,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_050449_e3c033.json",
+        "_experiment_id": "exp_20261129_050449_e3c033"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 0.778,
+        "max_tilt_deg": 172.24,
+        "fell": true,
+        "fall_time_s": 6.399999999999738,
+        "recovered": true,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_051105_aebe2e.json",
+        "_experiment_id": "exp_20261129_051105_aebe2e"
+      }
+    },
+    {
+      "case_id": "T3v0",
+      "suite": "variants",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 220.0,
+            "direction_deg": 270.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 50291,
+        "label": "verify:variant"
+      },
+      "description": "push 220N@270deg t=2.00s/0.15s",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": -0.074,
+        "max_tilt_deg": 148.81,
+        "fell": true,
+        "fall_time_s": 2.3200000000000016,
+        "recovered": false,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050449_4dd1c4"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 1.15,
+        "max_tilt_deg": 162.11,
+        "fell": true,
+        "fall_time_s": 6.459999999999732,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_4320cf"
+      }
+    },
+    {
+      "case_id": "T4",
+      "suite": "target",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 220.0,
+            "direction_deg": 0.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1012,
+        "label": "verify:target"
+      },
+      "description": "push 220N@0deg t=2.00s/0.15s",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 1.517,
+        "max_tilt_deg": 180.0,
+        "fell": true,
+        "fall_time_s": 2.880000000000002,
+        "recovered": false,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_050449_979b1e.json",
+        "_experiment_id": "exp_20261129_050449_979b1e"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 3.313,
+        "max_tilt_deg": 159.14,
+        "fell": true,
+        "fall_time_s": 7.679999999999597,
+        "recovered": true,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_051105_368f1c.json",
+        "_experiment_id": "exp_20261129_051105_368f1c"
+      }
+    },
+    {
+      "case_id": "T4v0",
+      "suite": "variants",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 220.0,
+            "direction_deg": 0.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 50388,
+        "label": "verify:variant"
+      },
+      "description": "push 220N@0deg t=2.00s/0.15s",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 1.551,
+        "max_tilt_deg": 179.95,
+        "fell": true,
+        "fall_time_s": 2.900000000000002,
+        "recovered": false,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050449_110d36"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 3.531,
+        "max_tilt_deg": 81.75,
+        "fell": true,
+        "fall_time_s": 7.879999999999575,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_a0781b"
+      }
+    },
+    {
+      "case_id": "T5",
+      "suite": "target",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 220.0,
+            "direction_deg": 135.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1014,
+        "label": "verify:target"
+      },
+      "description": "push 220N@135deg t=2.00s/0.15s",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": -0.001,
+        "max_tilt_deg": 179.73,
+        "fell": true,
+        "fall_time_s": 2.800000000000002,
+        "recovered": false,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_050449_0c741c.json",
+        "_experiment_id": "exp_20261129_050449_0c741c"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 4.453,
+        "max_tilt_deg": 20.7,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_051105_5b702a.json",
+        "_experiment_id": "exp_20261129_051105_5b702a"
+      }
+    },
+    {
+      "case_id": "T5v0",
+      "suite": "variants",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 220.0,
+            "direction_deg": 135.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 50485,
+        "label": "verify:variant"
+      },
+      "description": "push 220N@135deg t=2.00s/0.15s",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": -0.016,
+        "max_tilt_deg": 179.13,
+        "fell": true,
+        "fall_time_s": 2.720000000000002,
+        "recovered": false,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050449_41bf57"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 4.505,
+        "max_tilt_deg": 21.31,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_68c27e"
+      }
+    },
+    {
+      "case_id": "T6",
+      "suite": "target",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 225.8,
+            "direction_deg": 180.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          },
+          {
+            "magnitude_n": 149.4,
+            "direction_deg": 0.0,
+            "start_s": 3.5,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1031,
+        "label": "verify:target"
+      },
+      "description": "push 226N@180deg t=2.00s/0.15s, push 149N@0deg t=3.50s/0.15s",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "task_incomplete",
+        "distance_m": 1.742,
+        "max_tilt_deg": 30.48,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_050449_d955c1.json",
+        "_experiment_id": "exp_20261129_050449_d955c1"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.611,
+        "max_tilt_deg": 28.71,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_051105_e0d3b9.json",
+        "_experiment_id": "exp_20261129_051105_e0d3b9"
+      }
+    },
+    {
+      "case_id": "T6v0",
+      "suite": "variants",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 225.8,
+            "direction_deg": 180.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          },
+          {
+            "magnitude_n": 149.4,
+            "direction_deg": 0.0,
+            "start_s": 3.5,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 50582,
+        "label": "verify:variant"
+      },
+      "description": "push 226N@180deg t=2.00s/0.15s, push 149N@0deg t=3.50s/0.15s",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "task_incomplete",
+        "distance_m": 1.604,
+        "max_tilt_deg": 30.99,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050449_a99d18"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 2.327,
+        "max_tilt_deg": 178.97,
+        "fell": true,
+        "fall_time_s": 7.399999999999628,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_f688b3"
+      }
+    },
+    {
+      "case_id": "T7",
+      "suite": "target",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 310.0,
+            "direction_deg": 180.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1023,
+        "label": "verify:target"
+      },
+      "description": "push 310N@180deg t=2.00s/0.15s",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": -0.612,
+        "max_tilt_deg": 179.98,
+        "fell": true,
+        "fall_time_s": 2.3800000000000017,
+        "recovered": false,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_050449_62ba6f.json",
+        "_experiment_id": "exp_20261129_050449_62ba6f"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 0.39,
+        "max_tilt_deg": 179.34,
+        "fell": true,
+        "fall_time_s": 2.800000000000002,
+        "recovered": false,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_051105_b8ee93.json",
+        "_experiment_id": "exp_20261129_051105_b8ee93"
+      }
+    },
+    {
+      "case_id": "T7v0",
+      "suite": "variants",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 310.0,
+            "direction_deg": 180.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 50679,
+        "label": "verify:variant"
+      },
+      "description": "push 310N@180deg t=2.00s/0.15s",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": -0.609,
+        "max_tilt_deg": 179.73,
+        "fell": true,
+        "fall_time_s": 2.4200000000000017,
+        "recovered": false,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050449_4ce06e"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "instability",
+        "distance_m": 2.995,
+        "max_tilt_deg": 44.31,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_c9fe2f"
+      }
+    },
+    {
+      "case_id": "T8",
+      "suite": "target",
+      "scenario": {
+        "pushes": [],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 7.5,
+        "payload_offset_m": 0.12,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1028,
+        "label": "verify:target"
+      },
+      "description": "payload 7.5kg@+0.12m",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "task_incomplete",
+        "distance_m": 1.584,
+        "max_tilt_deg": 11.09,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_050449_a38cdc.json",
+        "_experiment_id": "exp_20261129_050449_a38cdc"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 2.939,
+        "max_tilt_deg": 14.81,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_051105_d1e24b.json",
+        "_experiment_id": "exp_20261129_051105_d1e24b"
+      }
+    },
+    {
+      "case_id": "T8v0",
+      "suite": "variants",
+      "scenario": {
+        "pushes": [],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 7.5,
+        "payload_offset_m": 0.12,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 50776,
+        "label": "verify:variant"
+      },
+      "description": "payload 7.5kg@+0.12m",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "task_incomplete",
+        "distance_m": 1.609,
+        "max_tilt_deg": 10.8,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050449_191a65"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.031,
+        "max_tilt_deg": 10.75,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_0affdf"
+      }
+    },
+    {
+      "case_id": "T9",
+      "suite": "target",
+      "scenario": {
+        "pushes": [],
+        "friction": 0.07,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1005,
+        "label": "verify:target"
+      },
+      "description": "friction 0.07",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "task_incomplete",
+        "distance_m": 0.499,
+        "max_tilt_deg": 15.71,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_050449_598e00.json",
+        "_experiment_id": "exp_20261129_050449_598e00"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 4.062,
+        "max_tilt_deg": 15.8,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_051105_4f8785.json",
+        "_experiment_id": "exp_20261129_051105_4f8785"
+      }
+    },
+    {
+      "case_id": "T9v0",
+      "suite": "variants",
+      "scenario": {
+        "pushes": [],
+        "friction": 0.07,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 50873,
+        "label": "verify:variant"
+      },
+      "description": "friction 0.07",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "task_incomplete",
+        "distance_m": 0.677,
+        "max_tilt_deg": 15.29,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050449_1e0b2b"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 4.327,
+        "max_tilt_deg": 15.64,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_b9620d"
+      }
+    },
+    {
+      "case_id": "T10",
+      "suite": "target",
+      "scenario": {
+        "pushes": [],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.08,
+        "terrain_seed": 7,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1006,
+        "label": "verify:target"
+      },
+      "description": "terrain +/-8.0cm",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "task_incomplete",
+        "distance_m": 1.615,
+        "max_tilt_deg": 18.01,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_050449_edb1c8.json",
+        "_experiment_id": "exp_20261129_050449_edb1c8"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 3.392,
+        "max_tilt_deg": 103.34,
+        "fell": true,
+        "fall_time_s": 7.83999999999958,
+        "recovered": true,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_051105_a60161.json",
+        "_experiment_id": "exp_20261129_051105_a60161"
+      }
+    },
+    {
+      "case_id": "T10v0",
+      "suite": "variants",
+      "scenario": {
+        "pushes": [],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.08,
+        "terrain_seed": 7,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 50970,
+        "label": "verify:variant"
+      },
+      "description": "terrain +/-8.0cm",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "task_incomplete",
+        "distance_m": 1.598,
+        "max_tilt_deg": 18.09,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050449_d61462"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.379,
+        "max_tilt_deg": 19.42,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_bc129b"
+      }
+    },
+    {
+      "case_id": "N0",
+      "suite": "nominal",
+      "scenario": {
+        "pushes": [],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 90000,
+        "label": "verify:nominal"
+      },
+      "description": "nominal (no disturbance)",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.161,
+        "max_tilt_deg": 13.26,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_050449_fedf30.json",
+        "_experiment_id": "exp_20261129_050449_fedf30"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 3.148,
+        "max_tilt_deg": 108.13,
+        "fell": true,
+        "fall_time_s": 7.519999999999615,
+        "recovered": true,
+        "_trace": "run_20261129_045722_22daea/exp_20261129_051105_ee4d57.json",
+        "_experiment_id": "exp_20261129_051105_ee4d57"
+      }
+    },
+    {
+      "case_id": "N1",
+      "suite": "nominal",
+      "scenario": {
+        "pushes": [],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 90001,
+        "label": "verify:nominal"
+      },
+      "description": "nominal (no disturbance)",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.108,
+        "max_tilt_deg": 13.08,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050449_98d332"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 2.754,
+        "max_tilt_deg": 168.77,
+        "fell": true,
+        "fall_time_s": 7.239999999999646,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_385e4d"
+      }
+    },
+    {
+      "case_id": "N2",
+      "suite": "nominal",
+      "scenario": {
+        "pushes": [],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 90002,
+        "label": "verify:nominal"
+      },
+      "description": "nominal (no disturbance)",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.137,
+        "max_tilt_deg": 13.23,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050449_02fe09"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 2.727,
+        "max_tilt_deg": 159.44,
+        "fell": true,
+        "fall_time_s": 7.19999999999965,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_c3f393"
+      }
+    },
+    {
+      "case_id": "R0",
+      "suite": "regression",
+      "scenario": {
+        "pushes": [],
+        "friction": 0.535,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1015,
+        "label": "verify:regression"
+      },
+      "description": "friction 0.54",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.087,
+        "max_tilt_deg": 13.17,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050449_3f320e"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 3.426,
+        "max_tilt_deg": 152.97,
+        "fell": true,
+        "fall_time_s": 7.679999999999597,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_20cf41"
+      }
+    },
+    {
+      "case_id": "R1",
+      "suite": "regression",
+      "scenario": {
+        "pushes": [],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.04,
+        "terrain_seed": 7,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1016,
+        "label": "verify:regression"
+      },
+      "description": "terrain +/-4.0cm",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.1,
+        "max_tilt_deg": 13.14,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_06ade4"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 3.134,
+        "max_tilt_deg": 143.96,
+        "fell": true,
+        "fall_time_s": 7.739999999999591,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_516806"
+      }
+    },
+    {
+      "case_id": "R2",
+      "suite": "regression",
+      "scenario": {
+        "pushes": [],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 5.0,
+        "payload_offset_m": 0.12,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1018,
+        "label": "verify:regression"
+      },
+      "description": "payload 5.0kg@+0.12m",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 2.226,
+        "max_tilt_deg": 11.35,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_9b00df"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.133,
+        "max_tilt_deg": 10.9,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_6dcfd1"
+      }
+    },
+    {
+      "case_id": "R3",
+      "suite": "regression",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 148.0,
+            "direction_deg": 90.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1020,
+        "label": "verify:regression"
+      },
+      "description": "push 148N@90deg t=2.00s/0.15s",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 2.824,
+        "max_tilt_deg": 22.6,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_edec39"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 2.267,
+        "max_tilt_deg": 113.87,
+        "fell": true,
+        "fall_time_s": 7.439999999999624,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_81b658"
+      }
+    },
+    {
+      "case_id": "R4",
+      "suite": "regression",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 130.0,
+            "direction_deg": 270.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1021,
+        "label": "verify:regression"
+      },
+      "description": "push 130N@270deg t=2.00s/0.15s",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 2.606,
+        "max_tilt_deg": 33.82,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_02ab3a"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 2.197,
+        "max_tilt_deg": 159.63,
+        "fell": true,
+        "fall_time_s": 6.6799999999997075,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_5bd149"
+      }
+    },
+    {
+      "case_id": "R5",
+      "suite": "regression",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 130.0,
+            "direction_deg": 0.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1022,
+        "label": "verify:regression"
+      },
+      "description": "push 130N@0deg t=2.00s/0.15s",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 2.849,
+        "max_tilt_deg": 19.29,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_323585"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 3.411,
+        "max_tilt_deg": 65.06,
+        "fell": true,
+        "fall_time_s": 7.979999999999564,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_0659dd"
+      }
+    },
+    {
+      "case_id": "R6",
+      "suite": "regression",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 130.0,
+            "direction_deg": 135.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1024,
+        "label": "verify:regression"
+      },
+      "description": "push 130N@135deg t=2.00s/0.15s",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 2.409,
+        "max_tilt_deg": 17.52,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_f0ab49"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 4.177,
+        "max_tilt_deg": 6.45,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_93e23e"
+      }
+    },
+    {
+      "case_id": "R7",
+      "suite": "regression",
+      "scenario": {
+        "pushes": [],
+        "friction": 0.3025,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1025,
+        "label": "verify:regression"
+      },
+      "description": "friction 0.30",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 2.765,
+        "max_tilt_deg": 13.81,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_c3b5c3"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 4.467,
+        "max_tilt_deg": 6.09,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_4ee9e9"
+      }
+    },
+    {
+      "case_id": "R8",
+      "suite": "regression",
+      "scenario": {
+        "pushes": [],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.06,
+        "terrain_seed": 7,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1026,
+        "label": "verify:regression"
+      },
+      "description": "terrain +/-6.0cm",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 2.815,
+        "max_tilt_deg": 12.89,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_570deb"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 3.45,
+        "max_tilt_deg": 74.44,
+        "fell": true,
+        "fall_time_s": 7.899999999999573,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_5d482b"
+      }
+    },
+    {
+      "case_id": "R9",
+      "suite": "regression",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 130.0,
+            "direction_deg": 0.0,
+            "start_s": 1.944,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1030,
+        "label": "verify:regression"
+      },
+      "description": "push 130N@0deg t=1.94s/0.15s",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.081,
+        "max_tilt_deg": 20.42,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_8e4705"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 3.257,
+        "max_tilt_deg": 176.11,
+        "fell": true,
+        "fall_time_s": 7.519999999999615,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_67fc0e"
+      }
+    },
+    {
+      "case_id": "R10",
+      "suite": "regression",
+      "scenario": {
+        "pushes": [],
+        "friction": 0.2811,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 0.8817,
+        "duration_s": 8.0,
+        "seed": 1033,
+        "label": "verify:regression"
+      },
+      "description": "friction 0.28, motors 88%",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 2.075,
+        "max_tilt_deg": 13.47,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_861461"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 4.158,
+        "max_tilt_deg": 6.57,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_898af4"
+      }
+    },
+    {
+      "case_id": "R11",
+      "suite": "regression",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 158.1,
+            "direction_deg": 90.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1034,
+        "label": "verify:regression"
+      },
+      "description": "push 158N@90deg t=2.00s/0.15s",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 2.518,
+        "max_tilt_deg": 38.5,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_30bc85"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.915,
+        "max_tilt_deg": 23.34,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_943800"
+      }
+    },
+    {
+      "case_id": "R12",
+      "suite": "regression",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 130.0,
+            "direction_deg": 0.0,
+            "start_s": 4.032,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1036,
+        "label": "verify:regression"
+      },
+      "description": "push 130N@0deg t=4.03s/0.15s",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.191,
+        "max_tilt_deg": 14.94,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_c3f8c1"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 3.121,
+        "max_tilt_deg": 127.72,
+        "fell": true,
+        "fall_time_s": 7.599999999999606,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_d3c0ae"
+      }
+    },
+    {
+      "case_id": "R13",
+      "suite": "regression",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 136.5,
+            "direction_deg": 0.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 0.4197,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1037,
+        "label": "verify:regression"
+      },
+      "description": "push 136N@0deg t=2.00s/0.15s, friction 0.42",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.384,
+        "max_tilt_deg": 13.57,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_af7101"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 4.032,
+        "max_tilt_deg": 13.82,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_36e41f"
+      }
+    },
+    {
+      "case_id": "R14",
+      "suite": "regression",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 156.3,
+            "direction_deg": 90.0,
+            "start_s": 2.0,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1038,
+        "label": "verify:regression"
+      },
+      "description": "push 156N@90deg t=2.00s/0.15s",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 2.685,
+        "max_tilt_deg": 36.53,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_ca8dfd"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.369,
+        "max_tilt_deg": 24.21,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_8d7793"
+      }
+    },
+    {
+      "case_id": "R15",
+      "suite": "regression",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 130.0,
+            "direction_deg": 135.0,
+            "start_s": 4.049,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 0,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 1039,
+        "label": "verify:regression"
+      },
+      "description": "push 130N@135deg t=4.05s/0.15s",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 2.714,
+        "max_tilt_deg": 16.5,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_ea1a60"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.392,
+        "max_tilt_deg": 18.76,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_4f34a3"
+      }
+    },
+    {
+      "case_id": "H0",
+      "suite": "holdout",
+      "scenario": {
+        "pushes": [],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.06596412090680823,
+        "terrain_seed": 9232,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.0248492945766245,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 665316,
+        "label": "verify:holdout"
+      },
+      "description": "terrain +/-6.6cm",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "task_incomplete",
+        "distance_m": 1.875,
+        "max_tilt_deg": 21.75,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_6c5b22"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.67,
+        "max_tilt_deg": 11.21,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_813b98"
+      }
+    },
+    {
+      "case_id": "H1",
+      "suite": "holdout",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 104.41418867492071,
+            "direction_deg": 70.21516661711553,
+            "start_s": 4.948435649739119,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 7547,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.0858922764445744,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 584883,
+        "label": "verify:holdout"
+      },
+      "description": "push 104N@70deg t=4.95s/0.15s",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.038,
+        "max_tilt_deg": 20.59,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_e9e483"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 2.447,
+        "max_tilt_deg": 145.12,
+        "fell": true,
+        "fall_time_s": 7.739999999999591,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_73d549"
+      }
+    },
+    {
+      "case_id": "H2",
+      "suite": "holdout",
+      "scenario": {
+        "pushes": [],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 8876,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.472168909426304,
+        "payload_kg": 5.576207095267658,
+        "payload_offset_m": 0.12,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 654101,
+        "label": "verify:holdout"
+      },
+      "description": "payload 5.6kg@+0.12m",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 2.087,
+        "max_tilt_deg": 11.36,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_1dec7d"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.355,
+        "max_tilt_deg": 11.04,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_dafb4f"
+      }
+    },
+    {
+      "case_id": "H3",
+      "suite": "holdout",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 340.4721751609434,
+            "direction_deg": 172.34955100261004,
+            "start_s": 2.9021007023966527,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 616,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.0590431183158964,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 735565,
+        "label": "verify:holdout"
+      },
+      "description": "push 340N@172deg t=2.90s/0.15s",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": -0.128,
+        "max_tilt_deg": 179.97,
+        "fell": true,
+        "fall_time_s": 3.2600000000000025,
+        "recovered": false,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_a1ae50"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 0.847,
+        "max_tilt_deg": 165.31,
+        "fell": true,
+        "fall_time_s": 3.2800000000000025,
+        "recovered": false,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_4122f6"
+      }
+    },
+    {
+      "case_id": "H4",
+      "suite": "holdout",
+      "scenario": {
+        "pushes": [],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 6673,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 0.9133230771190576,
+        "payload_kg": 4.378754665086538,
+        "payload_offset_m": 0.12,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 4579,
+        "label": "verify:holdout"
+      },
+      "description": "payload 4.4kg@+0.12m",
+      "baseline": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 2.388,
+        "max_tilt_deg": 11.52,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_bf828b"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 3.353,
+        "max_tilt_deg": 10.33,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_957cd9"
+      }
+    },
+    {
+      "case_id": "H5",
+      "suite": "holdout",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 157.44436313209994,
+            "direction_deg": 261.4564463162734,
+            "start_s": 3.8102108677662967,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 4377,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.235544041777725,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 748955,
+        "label": "verify:holdout"
+      },
+      "description": "push 157N@261deg t=3.81s/0.15s",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 0.955,
+        "max_tilt_deg": 179.87,
+        "fell": true,
+        "fall_time_s": 4.439999999999954,
+        "recovered": false,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_79ca37"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 3.11,
+        "max_tilt_deg": 121.24,
+        "fell": true,
+        "fall_time_s": 7.039999999999668,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_8859dc"
+      }
+    },
+    {
+      "case_id": "H6",
+      "suite": "holdout",
+      "scenario": {
+        "pushes": [
+          {
+            "magnitude_n": 195.36853841304034,
+            "direction_deg": 96.46670396093421,
+            "start_s": 6.054862113228747,
+            "duration_s": 0.15
+          }
+        ],
+        "friction": 1.0,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 3158,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.1270969339117514,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 752605,
+        "label": "verify:holdout"
+      },
+      "description": "push 195N@96deg t=6.05s/0.15s",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 2.236,
+        "max_tilt_deg": 179.99,
+        "fell": true,
+        "fall_time_s": 6.499999999999727,
+        "recovered": false,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_e37ab2"
+      },
+      "candidate": {
+        "passed": false,
+        "failure_reason": "fall",
+        "distance_m": 2.922,
+        "max_tilt_deg": 134.43,
+        "fell": true,
+        "fall_time_s": 7.599999999999606,
+        "recovered": false,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_d0ebd6"
+      }
+    },
+    {
+      "case_id": "H7",
+      "suite": "holdout",
+      "scenario": {
+        "pushes": [],
+        "friction": 0.2664301114501476,
+        "terrain_roughness_m": 0.0,
+        "terrain_seed": 2614,
+        "obstacle_height_m": 0.0,
+        "obstacle_x_m": 1.2631026263983656,
+        "payload_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "motor_strength": 1.0,
+        "duration_s": 8.0,
+        "seed": 68474,
+        "label": "verify:holdout"
+      },
+      "description": "friction 0.27",
+      "baseline": {
+        "passed": false,
+        "failure_reason": "task_incomplete",
+        "distance_m": 1.991,
+        "max_tilt_deg": 13.6,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_050450_d16129"
+      },
+      "candidate": {
+        "passed": true,
+        "failure_reason": null,
+        "distance_m": 4.433,
+        "max_tilt_deg": 6.36,
+        "fell": false,
+        "fall_time_s": null,
+        "recovered": true,
+        "_trace": null,
+        "_experiment_id": "exp_20261129_051105_3ae678"
+      }
+    }
+  ],
+  "decision": {
+    "promoted": null,
+    "active_policy": "cand-44e116-a1",
+    "baseline_preserved": true
+  },
+  "remaining_weaknesses": [
+    {
+      "source": "verification:target",
+      "scenario": "push 184N@90deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:variants",
+      "scenario": "push 184N@90deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:target",
+      "scenario": "push 220N@270deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:variants",
+      "scenario": "push 220N@270deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:target",
+      "scenario": "push 220N@0deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:variants",
+      "scenario": "push 220N@0deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:variants",
+      "scenario": "push 226N@180deg t=2.00s/0.15s, push 149N@0deg t=3.50s/0.15s",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:target",
+      "scenario": "push 310N@180deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:variants",
+      "scenario": "push 310N@180deg t=2.00s/0.15s",
+      "reason": "instability",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:target",
+      "scenario": "terrain +/-8.0cm",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:regression",
+      "scenario": "friction 0.54",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:regression",
+      "scenario": "terrain +/-4.0cm",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:regression",
+      "scenario": "push 148N@90deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:regression",
+      "scenario": "push 130N@270deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:regression",
+      "scenario": "push 130N@0deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:regression",
+      "scenario": "terrain +/-6.0cm",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:regression",
+      "scenario": "push 130N@0deg t=1.94s/0.15s",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:regression",
+      "scenario": "push 130N@0deg t=4.03s/0.15s",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:holdout",
+      "scenario": "push 104N@70deg t=4.95s/0.15s",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:holdout",
+      "scenario": "push 340N@172deg t=2.90s/0.15s",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:holdout",
+      "scenario": "push 157N@261deg t=3.81s/0.15s",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "verification:holdout",
+      "scenario": "push 195N@96deg t=6.05s/0.15s",
+      "reason": "fall",
+      "policy": "cand-22daea-a2"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "push 400N@270deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "push 400N@0deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "push 400N@180deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "push 400N@135deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "step 15.0cm@x=1.2m",
+      "reason": "task_incomplete",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "payload 10.0kg@+0.12m",
+      "reason": "task_incomplete",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "motors 30%",
+      "reason": "task_incomplete",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "step 7.5cm@x=1.2m",
+      "reason": "task_incomplete",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "motors 65%",
+      "reason": "task_incomplete",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "step 3.8cm@x=1.2m",
+      "reason": "task_incomplete",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "motors 82%",
+      "reason": "task_incomplete",
+      "policy": "baseline-cpg-v1"
+    }
+  ],
+  "policy_versions_used": {
+    "baseline-cpg-v1": 92,
+    "cand-22daea-a1": 49,
+    "cand-22daea-a2": 49
+  },
+  "experiment_counts": {
+    "baseline": 3,
+    "search": 40,
+    "verify_holdout": 24,
+    "verify_nominal": 9,
+    "verify_regression": 48,
+    "verify_target": 33,
+    "verify_variants": 33
+  },
+  "audit_events": 400,
+  "paths": {
+    "json": "C:\\Users\\nkema\\OneDrive\\Desktop\\kestrel autonomics\\reports\\run_20261129_045722_22daea.json",
+    "markdown": "C:\\Users\\nkema\\OneDrive\\Desktop\\kestrel autonomics\\reports\\run_20261129_045722_22daea.md"
+  }
+}

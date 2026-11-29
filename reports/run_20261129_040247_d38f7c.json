@@ -1,0 +1,80 @@
+{
+  "run_id": "run_20261129_040247_d38f7c",
+  "mode": "autopilot",
+  "status": "killed",
+  "error": "kill switch engaged mid-experiment",
+  "generated_at": 1795921367.5234156,
+  "started_at": 1795921367.0161371,
+  "duration_s": 0.5,
+  "config": {
+    "mode": "autopilot",
+    "max_experiments": 36,
+    "training_timesteps": 200000,
+    "max_training_wall_s": 420,
+    "max_training_attempts": 2,
+    "max_run_wall_s": 3600,
+    "max_experiment_retries": 2,
+    "max_experiment_wall_s": 30,
+    "n_envs": 8,
+    "seed": 0,
+    "min_improvement": 0.25,
+    "max_regression_rate": 0.1,
+    "min_nominal_distance_ratio": 0.85,
+    "verification_seeds": 1,
+    "holdout_scenarios": 6,
+    "record_traces": true,
+    "lines": null,
+    "focus": [],
+    "incident_id": null,
+    "chaos_rate": 0.0,
+    "profile": "quick",
+    "trigger": "cli"
+  },
+  "headline": "No failures discovered within the configured limits.",
+  "robot": {
+    "name": "Kestrel K1 quadruped",
+    "dof": 12,
+    "physics": "MuJoCo",
+    "task": "Walk 2.0 m forward within the 8 s episode without falling, recovering from any push within 2.5 s"
+  },
+  "baseline": {
+    "version": "baseline-cpg-v1",
+    "sha256": "e922f47182cbfa412c6b400a5ee16661207c9cfd7b2b52ec436a7391224e7099",
+    "nominal_runs": 1,
+    "nominal_pass_rate": 1.0,
+    "nominal_mean_distance_m": 3.098,
+    "nominal_mean_max_tilt_deg": 13.44
+  },
+  "search": {
+    "experiments": 0,
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline_recovery": {
+      "pushes": 0,
+      "recovered": 0,
+      "rate": null
+    },
+    "boundaries": {},
+    "failure_list": []
+  },
+  "training": [],
+  "verification": [],
+  "comparisons": [],
+  "decision": {
+    "promoted": null,
+    "active_policy": "cand-af7443-a1",
+    "baseline_preserved": true
+  },
+  "remaining_weaknesses": [],
+  "policy_versions_used": {
+    "baseline-cpg-v1": 2
+  },
+  "experiment_counts": {
+    "baseline": 2
+  },
+  "audit_events": 8,
+  "paths": {
+    "json": "C:\\Users\\nkema\\OneDrive\\Desktop\\kestrel autonomics\\reports\\run_20261129_040247_d38f7c.json",
+    "markdown": "C:\\Users\\nkema\\OneDrive\\Desktop\\kestrel autonomics\\reports\\run_20261129_040247_d38f7c.md"
+  }
+}

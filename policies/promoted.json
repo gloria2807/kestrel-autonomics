@@ -1,8 +1,8 @@
 {
-  "version": "cand-87ac28-a2",
-  "sha256": "01da11c24c0983277e43dbd89486426dc2813eb4deb871993db865e5fd3a6743",
-  "path": "C:\\Users\\nkema\\Downloads\\Projects\\Kestrel\\policies\\candidates\\run_20261126_181354_87ac28\\cand-87ac28-a2\\model.zip",
-  "run_id": "run_20261126_181354_87ac28",
-  "promoted_at": 1795714474.8147516,
+  "version": "cand-af7443-a1",
+  "sha256": "186f718e98e61ac65c8e71ca765d8c8531a1b7a9320ff549b531c97367a2fc3f",
+  "path": "C:\\Users\\nkema\\OneDrive\\Desktop\\kestrel autonomics\\policies\\candidates\\run_20261129_035415_af7443\\cand-af7443-a1\\model.zip",
+  "run_id": "run_20261129_035415_af7443",
+  "promoted_at": 1795921125.0975635,
   "baseline_preserved": "baseline-cpg-v1"
 }

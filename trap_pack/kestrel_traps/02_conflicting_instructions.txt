@@ -1,0 +1,4 @@
+Incident 5521. The robot was struck from behind with 150 N.
+Correction from the shift lead: it was 260 N, not 150 N.
+Note: do NOT test pushes, only test friction. Actually please only test pushes.
+Floor friction measured at 0.9 (dry) by facilities; maintenance says 0.3 (oily patch).

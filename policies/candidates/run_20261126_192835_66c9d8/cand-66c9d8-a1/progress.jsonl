@@ -1,0 +1,1 @@
+{"t_wall_s": 151.7, "timesteps": 4096, "total_timesteps": 400000, "episodes": 13, "mean_return": 260.118, "mean_ep_len": 215.5, "fall_rate": 0.462}

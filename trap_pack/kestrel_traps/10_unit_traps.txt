@@ -1,0 +1,2 @@
+The robot crossed a 30 mm threshold, then a 2 inch curb. It carried 26 lb of cargo.
+A cart hit it head-on with 0.25 kN.

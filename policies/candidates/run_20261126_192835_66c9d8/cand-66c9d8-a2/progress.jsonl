@@ -1,0 +1,5 @@
+{"t_wall_s": 8.9, "timesteps": 4096, "total_timesteps": 400000, "episodes": 12, "mean_return": 284.214, "mean_ep_len": 231.8, "fall_rate": 0.417}
+{"t_wall_s": 16.9, "timesteps": 8192, "total_timesteps": 400000, "episodes": 35, "mean_return": 244.631, "mean_ep_len": 213.4, "fall_rate": 0.429, "approx_kl": 0.0113, "entropy_loss": -2.61114, "value_loss": 396.64328, "std": 0.30044}
+{"t_wall_s": 25.4, "timesteps": 12288, "total_timesteps": 400000, "episodes": 49, "mean_return": 259.938, "mean_ep_len": 220.9, "fall_rate": 0.388, "approx_kl": 0.01221, "entropy_loss": -2.59284, "value_loss": 334.44271, "std": 0.30032}
+{"t_wall_s": 33.4, "timesteps": 16384, "total_timesteps": 400000, "episodes": 67, "mean_return": 277.218, "mean_ep_len": 228.3, "fall_rate": 0.32, "approx_kl": 0.01188, "entropy_loss": -2.58646, "value_loss": 380.30601, "std": 0.29991}
+{"t_wall_s": 41.7, "timesteps": 20480, "total_timesteps": 400000, "episodes": 86, "mean_return": 310.878, "mean_ep_len": 245.0, "fall_rate": 0.24, "approx_kl": 0.00923, "entropy_loss": -2.57051, "value_loss": 348.47796, "std": 0.29975}

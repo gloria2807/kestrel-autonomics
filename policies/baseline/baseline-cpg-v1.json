@@ -1,0 +1,15 @@
+{
+  "version": "baseline-cpg-v1",
+  "type": "cpg_trot_open_loop",
+  "residual": "zero",
+  "cpg": {
+    "freq_hz": 2.0,
+    "hip_amp": 0.26,
+    "knee_amp": 0.55,
+    "ramp_s": 0.6,
+    "start_s": 0.3,
+    "stand_hip": 0.72,
+    "stand_knee": -1.44
+  },
+  "description": "Open-loop diagonal trot CPG with joint position servos. No attitude feedback."
+}

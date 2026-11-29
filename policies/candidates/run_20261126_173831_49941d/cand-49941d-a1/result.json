@@ -1,0 +1,7 @@
+{
+  "status": "completed",
+  "timesteps": 401408,
+  "wall_s": 398.9,
+  "n_envs": 8,
+  "model_path": "C:\\Users\\nkema\\Downloads\\Projects\\Kestrel\\policies\\candidates\\run_20261126_173831_49941d\\cand-49941d-a1\\model.zip"
+}

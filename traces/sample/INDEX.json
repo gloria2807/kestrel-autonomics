@@ -1,0 +1,72 @@
+{
+  "run_id": "run_20261126_181354_87ac28",
+  "tool_trace": "trace.jsonl",
+  "traces": [
+    {
+      "file": "push_baseline.json",
+      "scenario": "push 130N@270deg t=2.00s/0.15s",
+      "policy": "baseline",
+      "passed": false,
+      "reason": "fall",
+      "source_experiment": "exp_20261126_182052_07ccc7"
+    },
+    {
+      "file": "push_candidate.json",
+      "scenario": "push 130N@270deg t=2.00s/0.15s",
+      "policy": "candidate",
+      "passed": true,
+      "reason": null,
+      "source_experiment": "exp_20261126_183356_9c6e3e"
+    },
+    {
+      "file": "remaining_baseline.json",
+      "scenario": "step 3.8cm@x=1.2m",
+      "policy": "baseline",
+      "passed": false,
+      "reason": "task_incomplete",
+      "source_experiment": "exp_20261126_182053_2a6936"
+    },
+    {
+      "file": "remaining_candidate.json",
+      "scenario": "step 3.8cm@x=1.2m",
+      "policy": "candidate",
+      "passed": false,
+      "reason": "task_incomplete",
+      "source_experiment": "exp_20261126_183356_e655f4"
+    },
+    {
+      "file": "other_baseline.json",
+      "scenario": "motors 82%",
+      "policy": "baseline",
+      "passed": false,
+      "reason": "task_incomplete",
+      "source_experiment": "exp_20261126_182053_afa8da"
+    },
+    {
+      "file": "other_candidate.json",
+      "scenario": "motors 82%",
+      "policy": "candidate",
+      "passed": true,
+      "reason": null,
+      "source_experiment": "exp_20261126_183356_488a05"
+    },
+    {
+      "file": "nominal_baseline.json",
+      "scenario": "nominal (no disturbance)",
+      "policy": "baseline",
+      "passed": true,
+      "reason": null,
+      "source_experiment": "exp_20261126_182053_4e8343"
+    },
+    {
+      "file": "nominal_candidate.json",
+      "scenario": "nominal (no disturbance)",
+      "policy": "candidate",
+      "passed": true,
+      "reason": null,
+      "source_experiment": "exp_20261126_183356_4ac234"
+    }
+  ],
+  "audit_events": "audit_events.json",
+  "replay": "../../reports/sample/run_20261126_181354_87ac28_replay.json"
+}

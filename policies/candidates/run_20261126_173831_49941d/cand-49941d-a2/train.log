@@ -1,0 +1,17 @@
+OSError: [Errno 28] No space left on device
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\nkema\Downloads\Projects\Kestrel\training\train.py", line 145, in <module>
+    main()
+  File "C:\Users\nkema\Downloads\Projects\Kestrel\training\train.py", line 140, in main
+    res = train(cfg)
+          ^^^^^^^^^^
+  File "C:\Users\nkema\Downloads\Projects\Kestrel\training\train.py", line 121, in train
+    model.learn(total_timesteps=total, callback=cb, progress_bar=False)
+object address  : 000002143A05D000
+object refcount : 2
+object type

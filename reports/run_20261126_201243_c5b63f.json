@@ -1,0 +1,632 @@
+{
+  "run_id": "run_20261126_201243_c5b63f",
+  "mode": "autopilot",
+  "status": "killed",
+  "error": "kill switch engaged during training",
+  "generated_at": 1795720387.7303104,
+  "started_at": 1795720363.8972304,
+  "duration_s": 23.8,
+  "config": {
+    "mode": "autopilot",
+    "max_experiments": 40,
+    "training_timesteps": 400000,
+    "max_training_wall_s": 900,
+    "max_training_attempts": 2,
+    "max_run_wall_s": 3600,
+    "max_experiment_retries": 2,
+    "max_experiment_wall_s": 30,
+    "n_envs": 8,
+    "seed": 363,
+    "min_improvement": 0.25,
+    "max_regression_rate": 0.1,
+    "min_nominal_distance_ratio": 0.85,
+    "verification_seeds": 1,
+    "holdout_scenarios": 8,
+    "record_traces": true,
+    "lines": null,
+    "focus": [
+      {
+        "line": "push_right",
+        "severity": 0.3056,
+        "quote": "Ticket 20:12:42: K1 unit struck from the right by a cart with about 150 N near aisle 7 and fell over.",
+        "physical": "150 N",
+        "source": "rules"
+      }
+    ],
+    "incident_id": "inc_748d18dee48e",
+    "chaos_rate": 0.0,
+    "profile": "demo",
+    "trigger": "incident"
+  },
+  "headline": "Failures found but no candidate was verified (run ended before verification).",
+  "robot": {
+    "name": "Kestrel K1 quadruped",
+    "dof": 12,
+    "physics": "MuJoCo",
+    "task": "Walk 2.0 m forward within the 8 s episode without falling, recovering from any push within 2.5 s"
+  },
+  "baseline": {
+    "version": "baseline-cpg-v1",
+    "sha256": "e922f47182cbfa412c6b400a5ee16661207c9cfd7b2b52ec436a7391224e7099",
+    "nominal_runs": 3,
+    "nominal_pass_rate": 1.0,
+    "nominal_mean_distance_m": 3.113,
+    "nominal_mean_max_tilt_deg": 13.12
+  },
+  "search": {
+    "experiments": 40,
+    "failures": 25,
+    "failure_reasons": {
+      "fall": 15,
+      "task_incomplete": 10
+    },
+    "baseline_recovery": {
+      "pushes": 24,
+      "recovered": 9,
+      "rate": 0.375
+    },
+    "boundaries": {
+      "push_right": {
+        "family": "push",
+        "direction_deg": 270.0,
+        "max_pass_severity": 0.2292,
+        "min_fail_severity": 0.3056,
+        "max_pass_physical": "123 N",
+        "min_fail_physical": "150 N",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": true
+      },
+      "push_left": {
+        "family": "push",
+        "direction_deg": 90.0,
+        "max_pass_severity": 0.25,
+        "min_fail_severity": 0.5,
+        "max_pass_physical": "130 N",
+        "min_fail_physical": "220 N",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": false
+      },
+      "push_front": {
+        "family": "push",
+        "direction_deg": 0.0,
+        "max_pass_severity": 0.25,
+        "min_fail_severity": 0.5,
+        "max_pass_physical": "130 N",
+        "min_fail_physical": "220 N",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": false
+      },
+      "push_back": {
+        "family": "push",
+        "direction_deg": 180.0,
+        "max_pass_severity": 0.5,
+        "min_fail_severity": 0.75,
+        "max_pass_physical": "220 N",
+        "min_fail_physical": "310 N",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": false
+      },
+      "push_diag": {
+        "family": "push",
+        "direction_deg": 135.0,
+        "max_pass_severity": 0.25,
+        "min_fail_severity": 0.5,
+        "max_pass_physical": "130 N",
+        "min_fail_physical": "220 N",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": false
+      },
+      "slippery": {
+        "family": "slippery",
+        "direction_deg": null,
+        "max_pass_severity": 0.75,
+        "min_fail_severity": 1.0,
+        "max_pass_physical": "friction 0.30",
+        "min_fail_physical": "friction 0.07",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": false
+      },
+      "rough_terrain": {
+        "family": "rough_terrain",
+        "direction_deg": null,
+        "max_pass_severity": 0.75,
+        "min_fail_severity": 1.0,
+        "max_pass_physical": "6.0 cm bumps",
+        "min_fail_physical": "8.0 cm bumps",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": false
+      },
+      "obstacle": {
+        "family": "obstacle",
+        "direction_deg": null,
+        "max_pass_severity": 0.0,
+        "min_fail_severity": 0.25,
+        "max_pass_physical": null,
+        "min_fail_physical": "3.8 cm step",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": false
+      },
+      "payload": {
+        "family": "payload",
+        "direction_deg": null,
+        "max_pass_severity": 0.5,
+        "min_fail_severity": 0.75,
+        "max_pass_physical": "5.0 kg",
+        "min_fail_physical": "7.5 kg",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": false
+      },
+      "motor_weakness": {
+        "family": "motor_weakness",
+        "direction_deg": null,
+        "max_pass_severity": 0.0,
+        "min_fail_severity": 0.25,
+        "max_pass_physical": null,
+        "min_fail_physical": "82% motor strength",
+        "robust_within_limits": false,
+        "experiments": 3,
+        "resolved": false
+      }
+    },
+    "failure_list": [
+      {
+        "experiment_id": "exp_20261126_201244_17adfc",
+        "scenario": "push 150N@270deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "reproduce",
+        "targeted": true,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201244_17adfc.json",
+        "fall_time_s": 2.520000000000002,
+        "distance_m": 0.053
+      },
+      {
+        "experiment_id": "exp_20261126_201244_7d9834",
+        "scenario": "push 400N@90deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201244_7d9834.json",
+        "fall_time_s": 2.2200000000000015,
+        "distance_m": 0.311
+      },
+      {
+        "experiment_id": "exp_20261126_201244_cb2d8b",
+        "scenario": "push 400N@0deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201244_cb2d8b.json",
+        "fall_time_s": 2.3000000000000016,
+        "distance_m": 1.796
+      },
+      {
+        "experiment_id": "exp_20261126_201245_e13223",
+        "scenario": "push 400N@180deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201245_e13223.json",
+        "fall_time_s": 2.2800000000000016,
+        "distance_m": -0.548
+      },
+      {
+        "experiment_id": "exp_20261126_201245_6ad49d",
+        "scenario": "push 400N@135deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201245_6ad49d.json",
+        "fall_time_s": 2.3200000000000016,
+        "distance_m": -0.266
+      },
+      {
+        "experiment_id": "exp_20261126_201245_c3265f",
+        "scenario": "friction 0.07",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": true,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201245_c3265f.json",
+        "fall_time_s": null,
+        "distance_m": 0.499
+      },
+      {
+        "experiment_id": "exp_20261126_201245_a39dce",
+        "scenario": "terrain +/-8.0cm",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": true,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201245_a39dce.json",
+        "fall_time_s": null,
+        "distance_m": 1.615
+      },
+      {
+        "experiment_id": "exp_20261126_201245_6391a1",
+        "scenario": "step 15.0cm@x=1.2m",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201245_6391a1.json",
+        "fall_time_s": null,
+        "distance_m": 1.175
+      },
+      {
+        "experiment_id": "exp_20261126_201246_e6e090",
+        "scenario": "payload 10.0kg@+0.12m",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201246_e6e090.json",
+        "fall_time_s": null,
+        "distance_m": 1.129
+      },
+      {
+        "experiment_id": "exp_20261126_201246_90b87c",
+        "scenario": "motors 30%",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201246_90b87c.json",
+        "fall_time_s": null,
+        "distance_m": -0.733
+      },
+      {
+        "experiment_id": "exp_20261126_201247_5e3041",
+        "scenario": "push 220N@90deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": true,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201247_5e3041.json",
+        "fall_time_s": 2.3800000000000017,
+        "distance_m": 0.283
+      },
+      {
+        "experiment_id": "exp_20261126_201247_c56fff",
+        "scenario": "push 220N@0deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": true,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201247_c56fff.json",
+        "fall_time_s": 2.880000000000002,
+        "distance_m": 1.517
+      },
+      {
+        "experiment_id": "exp_20261126_201247_bb2dcd",
+        "scenario": "push 220N@135deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": true,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201247_bb2dcd.json",
+        "fall_time_s": 2.800000000000002,
+        "distance_m": -0.001
+      },
+      {
+        "experiment_id": "exp_20261126_201248_1b4b27",
+        "scenario": "step 7.5cm@x=1.2m",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201248_1b4b27.json",
+        "fall_time_s": null,
+        "distance_m": 1.191
+      },
+      {
+        "experiment_id": "exp_20261126_201249_f52bfb",
+        "scenario": "motors 65%",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201249_f52bfb.json",
+        "fall_time_s": null,
+        "distance_m": 0.935
+      },
+      {
+        "experiment_id": "exp_20261126_201250_18c0f2",
+        "scenario": "push 310N@180deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": true,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201250_18c0f2.json",
+        "fall_time_s": 2.3800000000000017,
+        "distance_m": -0.612
+      },
+      {
+        "experiment_id": "exp_20261126_201251_f9143b",
+        "scenario": "step 3.8cm@x=1.2m",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201251_f9143b.json",
+        "fall_time_s": null,
+        "distance_m": 1.226
+      },
+      {
+        "experiment_id": "exp_20261126_201251_7f3c0f",
+        "scenario": "payload 7.5kg@+0.12m",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": true,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201251_7f3c0f.json",
+        "fall_time_s": null,
+        "distance_m": 1.584
+      },
+      {
+        "experiment_id": "exp_20261126_201252_c00d00",
+        "scenario": "motors 82%",
+        "reason": "task_incomplete",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201252_c00d00.json",
+        "fall_time_s": null,
+        "distance_m": 1.928
+      },
+      {
+        "experiment_id": "exp_20261126_201252_7de7a1",
+        "scenario": "push 122N@270deg t=5.08s/0.15s",
+        "reason": "fall",
+        "operator": "phase_sweep",
+        "targeted": true,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201252_7de7a1.json",
+        "fall_time_s": 5.879999999999796,
+        "distance_m": 1.645
+      },
+      {
+        "experiment_id": "exp_20261126_201253_eacb6c",
+        "scenario": "push 209N@90deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "refine",
+        "targeted": true,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201253_eacb6c.json",
+        "fall_time_s": 2.4200000000000017,
+        "distance_m": 0.286
+      },
+      {
+        "experiment_id": "exp_20261126_201253_0cc0a8",
+        "scenario": "push 130N@90deg t=5.32s/0.15s",
+        "reason": "fall",
+        "operator": "phase_sweep",
+        "targeted": true,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201253_0cc0a8.json",
+        "fall_time_s": 5.899999999999793,
+        "distance_m": 2.004
+      },
+      {
+        "experiment_id": "exp_20261126_201254_ec3ade",
+        "scenario": "push 186N@90deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "refine",
+        "targeted": true,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201254_ec3ade.json",
+        "fall_time_s": 2.5000000000000018,
+        "distance_m": 0.332
+      },
+      {
+        "experiment_id": "exp_20261126_201255_6880d3",
+        "scenario": "push 130N@90deg t=3.67s/0.15s",
+        "reason": "fall",
+        "operator": "phase_sweep",
+        "targeted": true,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201255_6880d3.json",
+        "fall_time_s": 4.439999999999954,
+        "distance_m": 1.154
+      },
+      {
+        "experiment_id": "exp_20261126_201256_8a68be",
+        "scenario": "push 136N@270deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "refine",
+        "targeted": true,
+        "trace": "run_20261126_201243_c5b63f/exp_20261126_201256_8a68be.json",
+        "fall_time_s": 2.660000000000002,
+        "distance_m": 0.136
+      }
+    ]
+  },
+  "training": [
+    {
+      "attempt": 1,
+      "policy_version": "cand-c5b63f-a1",
+      "status": "killed",
+      "config": {
+        "out_dir": "C:\\Users\\nkema\\Downloads\\Projects\\Kestrel\\policies\\candidates\\run_20261126_201243_c5b63f\\cand-c5b63f-a1",
+        "kill_file": "C:\\Users\\nkema\\Downloads\\Projects\\Kestrel\\experiments\\KILL_SWITCH",
+        "max_wall_s": 900,
+        "total_timesteps": 400000,
+        "n_envs": 8,
+        "seed": 364,
+        "init_from": null,
+        "p_failure": 0.65,
+        "p_passed": 0.2,
+        "residual_penalty": 0.02,
+        "n_failure_scenarios": 14,
+        "n_regression_scenarios": 15,
+        "algorithm": "PPO (stable-baselines3)",
+        "parent_policy": "baseline-cpg-v1"
+      },
+      "result": {
+        "status": "killed"
+      },
+      "duration_s": 11.4,
+      "curve": []
+    }
+  ],
+  "verification": [],
+  "comparisons": [],
+  "decision": {
+    "promoted": null,
+    "active_policy": "cand-87ac28-a2",
+    "baseline_preserved": true
+  },
+  "remaining_weaknesses": [
+    {
+      "source": "search",
+      "scenario": "push 150N@270deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "push 400N@90deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "push 400N@0deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "push 400N@180deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "push 400N@135deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search",
+      "scenario": "friction 0.07",
+      "reason": "task_incomplete",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search",
+      "scenario": "terrain +/-8.0cm",
+      "reason": "task_incomplete",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "step 15.0cm@x=1.2m",
+      "reason": "task_incomplete",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "payload 10.0kg@+0.12m",
+      "reason": "task_incomplete",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "motors 30%",
+      "reason": "task_incomplete",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search",
+      "scenario": "push 220N@90deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search",
+      "scenario": "push 220N@0deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search",
+      "scenario": "push 220N@135deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "step 7.5cm@x=1.2m",
+      "reason": "task_incomplete",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "motors 65%",
+      "reason": "task_incomplete",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search",
+      "scenario": "push 310N@180deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "step 3.8cm@x=1.2m",
+      "reason": "task_incomplete",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search",
+      "scenario": "payload 7.5kg@+0.12m",
+      "reason": "task_incomplete",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search (beyond envelope, not targeted)",
+      "scenario": "motors 82%",
+      "reason": "task_incomplete",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search",
+      "scenario": "push 122N@270deg t=5.08s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search",
+      "scenario": "push 209N@90deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search",
+      "scenario": "push 130N@90deg t=5.32s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search",
+      "scenario": "push 186N@90deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search",
+      "scenario": "push 130N@90deg t=3.67s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search",
+      "scenario": "push 136N@270deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    }
+  ],
+  "policy_versions_used": {
+    "baseline-cpg-v1": 43
+  },
+  "experiment_counts": {
+    "baseline": 3,
+    "search": 40
+  },
+  "audit_events": 141,
+  "paths": {
+    "json": "C:\\Users\\nkema\\Downloads\\Projects\\Kestrel\\reports\\run_20261126_201243_c5b63f.json",
+    "markdown": "C:\\Users\\nkema\\Downloads\\Projects\\Kestrel\\reports\\run_20261126_201243_c5b63f.md"
+  }
+}

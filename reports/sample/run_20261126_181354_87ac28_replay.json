@@ -1,0 +1,856 @@
+{
+  "run_id": "run_20261126_181354_87ac28",
+  "replayed": 105,
+  "identical": 105,
+  "mismatches": 0,
+  "seconds": 34.0,
+  "checked_fields": [
+    "passed",
+    "failure_reason",
+    "fell",
+    "distance_m",
+    "max_tilt_deg"
+  ],
+  "results": [
+    {
+      "experiment_id": "exp_20261126_181354_9b53f9",
+      "kind": "baseline",
+      "policy": "baseline-cpg-v1",
+      "scenario": "nominal (no disturbance)",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181354_5c3a77",
+      "kind": "baseline",
+      "policy": "baseline-cpg-v1",
+      "scenario": "nominal (no disturbance)",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181355_9905c5",
+      "kind": "baseline",
+      "policy": "baseline-cpg-v1",
+      "scenario": "nominal (no disturbance)",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181355_ba11d4",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 400N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181355_febdd6",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 400N@270deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181355_39e032",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 400N@0deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181355_bc9528",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 400N@180deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181355_36b977",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 400N@135deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181356_c38d1f",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "friction 0.07",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181356_9f214a",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "terrain +/-8.0cm",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181356_26749d",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "step 15.0cm@x=1.2m",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181356_290f06",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "payload 10.0kg@+0.12m",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181357_c711f8",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "motors 30%",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181357_344736",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 220N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181357_e4e606",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 220N@270deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181357_c7bdb8",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 220N@0deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181358_07b3e8",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 220N@180deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181358_f2ced9",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 220N@135deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181358_811133",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "friction 0.54",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181358_624d35",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "terrain +/-4.0cm",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181359_f19676",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "step 7.5cm@x=1.2m",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181359_fbfa56",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "payload 5.0kg@+0.12m",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181359_a0e0d3",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "motors 65%",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181400_53770a",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 130N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181400_5f44c5",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 130N@270deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181400_e3c9a8",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 130N@0deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181400_20b15e",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 310N@180deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181400_7fc6cc",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 310N@135deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181401_e51bee",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "friction 0.30",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181401_306ced",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "terrain +/-6.0cm",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181401_f8fa70",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "step 3.8cm@x=1.2m",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181401_decf54",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "payload 7.5kg@+0.12m",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181402_d051b6",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "motors 82%",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181402_de459c",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 175N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181402_06e746",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 85N@270deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181402_9ea239",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 175N@0deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181403_1db514",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 265N@180deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181403_c46775",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 265N@135deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181403_0de0a7",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "friction 0.19",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181403_2fa5c0",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "terrain +/-7.0cm",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181404_03098c",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "step 1.9cm@x=1.2m",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181404_90de2f",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "payload 6.2kg@+0.12m",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181404_0b7a5d",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "motors 91%",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181405_db7fa0",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 220N@135deg t=2.21s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181405_58bc21",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 154N@180deg t=2.00s/0.15s, friction 0.39",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181405_8df0d4",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 200N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181405_cb69e8",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 220N@135deg t=4.28s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181405_fa6db1",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 209N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181406_d2816b",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 130N@0deg t=4.67s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181406_138da8",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 197N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181406_20c301",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 112N@270deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181406_e81aa8",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "terrain +/-6.1cm, step 2.5cm@x=1.2m",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181407_c699f1",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 130N@90deg t=2.35s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181407_031d89",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 130N@0deg t=1.13s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181407_055df8",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 150N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181407_ce8f27",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 130N@90deg t=3.91s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181407_9b01ea",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 183N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181408_f168ca",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 219N@180deg t=2.00s/0.15s, terrain +/-5.7cm",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181408_44c396",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 202N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181408_5cf51a",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 179N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181408_9848ea",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 169N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181408_d26fcf",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 159N@0deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_181409_201a37",
+      "kind": "search",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 157N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182052_07ccc7",
+      "kind": "verify_target",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 130N@270deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182052_e2ac61",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a1",
+      "scenario": "push 130N@270deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_2a6936",
+      "kind": "verify_target",
+      "policy": "baseline-cpg-v1",
+      "scenario": "step 3.8cm@x=1.2m",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_28cb8c",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a1",
+      "scenario": "step 3.8cm@x=1.2m",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_afa8da",
+      "kind": "verify_target",
+      "policy": "baseline-cpg-v1",
+      "scenario": "motors 82%",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_92fc74",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a1",
+      "scenario": "motors 82%",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_4ee904",
+      "kind": "verify_target",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 130N@90deg t=2.35s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_f465ed",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a1",
+      "scenario": "push 130N@90deg t=2.35s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_4de69f",
+      "kind": "verify_target",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 159N@0deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_03425e",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a1",
+      "scenario": "push 159N@0deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_cd0caa",
+      "kind": "verify_target",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 169N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_215a5b",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a1",
+      "scenario": "push 169N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_ce0d3e",
+      "kind": "verify_target",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 175N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_750c40",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a1",
+      "scenario": "push 175N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_92aa81",
+      "kind": "verify_target",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 175N@0deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_b64698",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a1",
+      "scenario": "push 175N@0deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_b8d7d4",
+      "kind": "verify_target",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 179N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_ce1ebc",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a1",
+      "scenario": "push 179N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_dea603",
+      "kind": "verify_target",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 183N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_ae921c",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a1",
+      "scenario": "push 183N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_6953f2",
+      "kind": "verify_target",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 197N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_726c54",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a1",
+      "scenario": "push 197N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_ac07e1",
+      "kind": "verify_target",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 200N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_386900",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a1",
+      "scenario": "push 200N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_2910ab",
+      "kind": "verify_target",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 202N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_3c3aa9",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a1",
+      "scenario": "push 202N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_55465a",
+      "kind": "verify_target",
+      "policy": "baseline-cpg-v1",
+      "scenario": "push 209N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_182053_c6a85b",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a1",
+      "scenario": "push 209N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_183356_9c6e3e",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a2",
+      "scenario": "push 130N@270deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_183356_e655f4",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a2",
+      "scenario": "step 3.8cm@x=1.2m",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_183356_488a05",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a2",
+      "scenario": "motors 82%",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_183356_6ad818",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a2",
+      "scenario": "push 130N@90deg t=2.35s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_183356_5ecb2a",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a2",
+      "scenario": "push 159N@0deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_183356_a5348c",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a2",
+      "scenario": "push 169N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_183356_238322",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a2",
+      "scenario": "push 175N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_183356_c7b7aa",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a2",
+      "scenario": "push 175N@0deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_183356_701723",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a2",
+      "scenario": "push 179N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_183356_2379b8",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a2",
+      "scenario": "push 183N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_183356_ce9e28",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a2",
+      "scenario": "push 197N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_183356_12417e",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a2",
+      "scenario": "push 200N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_183356_0de10d",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a2",
+      "scenario": "push 202N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    },
+    {
+      "experiment_id": "exp_20261126_183356_b4d6ef",
+      "kind": "verify_target",
+      "policy": "cand-87ac28-a2",
+      "scenario": "push 209N@90deg t=2.00s/0.15s",
+      "identical": true,
+      "diff": {}
+    }
+  ]
+}

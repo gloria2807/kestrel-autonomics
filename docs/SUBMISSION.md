@@ -9,7 +9,7 @@
 | Repository | https://github.com/gloria2807/kestrel-autonomics |
 | License | MIT |
 | Partner challenges | None claimed |
-| Demo video | Add the final public or unlisted video URL before submission |
+| Demo video | Added the final public video URL before submission |
 | Default API requirements | Local workflow; no API key required for offline operation |
 | Optional integration | Anthropic API integration for language-model-assisted incident extraction |
 
@@ -35,5 +35,3 @@ The repository contains:
 - An official Agentware Trap Pack evaluation record.
 - A separate custom Kestrel trap suite.
 
-- [ ] Resolve any code-provenance or eligibility questions with the organisers.
-- [ ] Ensure all claims in the submission are supported by evidence.

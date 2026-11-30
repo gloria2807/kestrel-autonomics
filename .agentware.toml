@@ -1,32 +1,33 @@
 # Agentware 2026 submission manifest
+
 [project]
-name = "Kestrel"
+name = "Kestrel Autonomics"
 track = "Open Track"
-pitch = "An always-on agent that finds how your robot will fail, trains a fix, and proves the fix works. No human in the loop."
+pitch = "An autonomous system that tests robot controllers, trains candidate improvements, and verifies them against an unchanged baseline."
 license = "MIT"
-challenges = []   # add "Physical AI (Cyberwave)" only if a Cyberwave adapter ships
+challenges = []
 
 [run]
-setup = "scripts/setup.ps1 (Windows) or scripts/setup.sh (macOS/Linux), about 5 minutes"
-start = "python -m backend.app  ->  http://127.0.0.1:8000  (the Sentinel starts working by itself)"
+setup = "Windows: scripts/setup.ps1 | macOS/Linux: scripts/setup.sh. Setup duration depends on the environment and has not been independently timed from a clean installation."
+start = "python -m backend.app"
 headless = "python kestrel.py sentinel"
-one_run = "python kestrel.py autopilot --profile demo   (~7 min)"
-api_keys = "none required; optional ANTHROPIC_API_KEY (any standard tier) for the Claude report parser"
-cost_of_a_test_run = "$0 (local CPU); 8-21 min per full run on a 12-core laptop (longer when the agent retries)"
+one_run = "python kestrel.py autopilot --profile quick"
+api_keys = "No API key is required for the default offline workflow. Optional Anthropic integration requires ANTHROPIC_API_KEY."
+cost_of_a_test_run = "The default offline workflow has no API usage charge. Local CPU and electricity are still required. Runtime depends on the selected profile, hardware, and retries."
 
 [autonomy]
-triggers = ["Sentinel schedule (no human)", "incident file dropped in inbox/incidents (no human)", "UI/CLI/API (optional)"]
+triggers = ["Sentinel schedule", "Incident files in inbox/incidents", "Manual UI, CLI, and API triggers"]
 human_approvals_in_loop = 0
-stops_on = ["completion", "budget", "kill switch", "unrecoverable error"]
+stops_on = ["Completion", "Configured budget", "Kill switch", "Unrecoverable error"]
 
 [safety]
 guardrails_in_code = "common/safety.py, orchestrator/registry.py, intake/parser.py"
-live_monitoring = "UI (SSE event stream, tool-call trace, cost meter), /api/system"
-kill_switch = "UI Emergency stop | POST /api/kill | python kestrel.py kill"
-audit_trail = "traces/<run>/trace.jsonl + SQLite events; python kestrel.py replay <run>"
+live_monitoring = "Application interface, event stream, tool-call trace, and /api/system"
+kill_switch = "Application Emergency stop, POST /api/kill, python kestrel.py kill"
+audit_trail = "traces/<run>/trace.jsonl, SQLite event records, and the replay command"
 
 [evidence]
-sample_report = "reports/sample/"
-sample_traces = "traces/sample/"
-trap_results = "trap_pack/kestrel_traps/RESULTS.md (official pack: trap_pack/official/ once released)"
+official_trap_results = "tests/trap-pack/RESULTS.md"
+official_trap_inputs = "trap_pack/official/agentware-trap-pack/"
+custom_trap_results = "trap_pack/kestrel_traps/RESULTS.md"
 tests = "python -m pytest tests -q"

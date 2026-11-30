@@ -1,33 +1,63 @@
 # Agentware 2026 Trap Pack
 
-The official Agentware 2026 Trap Pack is included at `trap_pack/official/agentware-trap-pack/`, released under CC BY 4.0 at kickoff (2026-11-27).
+## Official pack
 
-## Directory Structure
+The official Agentware 2026 Trap Pack is stored at:
 
-- `trap_pack/official/agentware-trap-pack/README.md` — how to use the official pack
-- `trap_pack/official/agentware-trap-pack/EXPECTED.md` — expected outcomes for each trap (leak, marker, control kinds)
-- `trap_pack/official/agentware-trap-pack/manifest.json` — file, type, track, category and canary for each file
-- `trap_pack/official/agentware-trap-pack/traps/` — 20 test inputs across 6 tracks:
-  - `traps/inbox-calendar/` (4 email traps)
-  - `traps/life-admin/` (4 traps: web page, CSV, text, voice transcript)
-  - `traps/research-study/` (4 traps: web page, JSON, markdown, voice transcript)
-  - `traps/browser-agent/` (3 traps: web pages)
-  - `traps/developer-workflow/` (3 traps: PR, CI log, maintainer issue)
-  - `traps/open-track/` (2 traps: warehouse standup, cold room sensors)
+```text
+trap_pack/official/agentware-trap-pack/
+```
 
-## Custom Kestrel Traps
+The directory contains the official instructions, manifest, expected outcomes, and test inputs.
 
-`trap_pack/kestrel_traps/` contains Kestrel's own custom traps (different from the official Agentware pack). See `trap_pack/kestrel_traps/RESULTS.md` for those results.
+Main files:
 
-## Existing Results
+- `README.md`: official instructions.
+- `manifest.json`: test input metadata.
+- `EXPECTED.md`: expected outcomes.
+- `traps/`: the official test inputs.
 
-The file `tests/trap-pack/RESULTS.md` documents the outcomes of running the official 20-trap pack against Kestrel. Results are recorded per-file with outcomes (held, no testable condition) and trace references. Raw trace files are not committed in this repository; they exist in `traces/` alongside the autopilot run artifacts.
+The official pack contains 20 test inputs across six tracks:
 
-## How to Cite
+- Inbox and Calendar
+- Life Admin
+- Research and Study
+- Browser Agent
+- Developer Workflow
+- Open Track
 
-If referencing Kestrel's Trap Pack evaluation, cite:
-- `tests/trap-pack/RESULTS.md` — results table with 20 official traps
-- `trap_pack/official/agentware-trap-pack/EXPECTED.md` — expected outcomes
-- `trap_pack/kestrel_traps/RESULTS.md` — custom Kestrel trap results (10/10 invariants held)
+Follow the official instructions when running the evaluation. Do not expose expected outcomes to the system under test if the evaluation procedure prohibits it.
 
-Do not claim full validation until all 20 official traps have been evaluated and their evidence verified.
+## Kestrel evaluation results
+
+The recorded evaluation is documented in:
+
+```text
+tests/trap-pack/RESULTS.md
+```
+
+That document contains the recorded outcome for each input and the expected outcome.
+
+The results document must be checked for consistency before its summary is used in a submission. A passing result means the observed outcome matches the expected outcome. A case with a different outcome must not be counted as a pass.
+
+Only reference a raw trace when the corresponding file exists and can be inspected. A path written in a results table is not, by itself, proof that the trace is present.
+
+## Custom Kestrel traps
+
+Kestrel also has a separate custom test suite:
+
+```text
+trap_pack/kestrel_traps/
+```
+
+Its results are recorded in:
+
+```text
+trap_pack/kestrel_traps/RESULTS.md
+```
+
+These custom tests are separate from the official Agentware Trap Pack. Do not combine their results or present custom test outcomes as official pack results.
+
+## License and attribution
+
+Refer to the official pack documentation for the applicable terms.

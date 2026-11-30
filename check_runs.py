@@ -1,26 +1,20 @@
 import sqlite3
+import os
 
-db_path = 'experiments/kestrel.sqlite3'
+db_path = os.path.join(".", "experiments", "kestrel.sqlite3")
 conn = sqlite3.connect(db_path)
 cursor = conn.cursor()
-
-# Check if runs table exists
-cursor.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='runs'")
-runs_table = cursor.fetchone()
-print('runs table exists:', runs_table is not None)
-
-if runs_table:
-    cursor.execute("SELECT * FROM runs")
+cursor.execute("SELECT name FROM sqlite_master WHERE type='table'")
+tables = cursor.fetchall()
+print('Tables:', tables)
+if tables:
+    for table in tables:
+        table_name = table[0]
+        cursor.execute(f'SELECT * FROM {table_name} LIMIT 5')
+        rows = cursor.fetchall()
+        print(f'  {table_name}: {rows}')
+    # Get latest runs
+    cursor.execute('SELECT run_id, status, stage FROM runs ORDER BY id DESC LIMIT 5')
     rows = cursor.fetchall()
-    print(f'\n runs table has {len(rows)} rows:')
-    for row in rows:
-        print(' ', row)
-
-# Also check for running/pending runs
-cursor.execute("SELECT * FROM runs WHERE status IN ('running','pending')")
-running = cursor.fetchall()
-print(f'\nRunning/pending runs: {len(running)}')
-for row in running:
-    print(' ', row)
-
+    print(f'Latest runs: {rows}')
 conn.close()

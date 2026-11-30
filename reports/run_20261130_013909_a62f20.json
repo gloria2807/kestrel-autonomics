@@ -1,0 +1,165 @@
+{
+  "run_id": "run_20261130_013909_a62f20",
+  "mode": "autopilot",
+  "status": "budget_exhausted",
+  "error": "run wall-clock budget exceeded (3600s)",
+  "generated_at": 1796006241.8104322,
+  "started_at": 1795999149.042876,
+  "duration_s": 7092.8,
+  "config": {
+    "mode": "autopilot",
+    "max_experiments": 60,
+    "training_timesteps": 400000,
+    "max_training_wall_s": 900,
+    "max_training_attempts": 2,
+    "max_run_wall_s": 3600,
+    "max_experiment_retries": 2,
+    "max_experiment_wall_s": 30,
+    "n_envs": 8,
+    "seed": 9149,
+    "min_improvement": 0.25,
+    "max_regression_rate": 0.1,
+    "min_nominal_distance_ratio": 0.85,
+    "verification_seeds": 2,
+    "holdout_scenarios": 12,
+    "record_traces": true,
+    "lines": null,
+    "focus": [],
+    "incident_id": null,
+    "chaos_rate": 0.0,
+    "profile": "default",
+    "trigger": "schedule"
+  },
+  "headline": "Failures found but no candidate was verified (run ended before verification).",
+  "robot": {
+    "name": "Kestrel K1 quadruped",
+    "dof": 12,
+    "physics": "MuJoCo",
+    "task": "Walk 2.0 m forward within the 8 s episode without falling, recovering from any push within 2.5 s"
+  },
+  "baseline": {
+    "version": "baseline-cpg-v1",
+    "sha256": "e922f47182cbfa412c6b400a5ee16661207c9cfd7b2b52ec436a7391224e7099",
+    "nominal_runs": 3,
+    "nominal_pass_rate": 1.0,
+    "nominal_mean_distance_m": 3.113,
+    "nominal_mean_max_tilt_deg": 13.12
+  },
+  "search": {
+    "experiments": 6,
+    "failures": 5,
+    "failure_reasons": {
+      "fall": 5
+    },
+    "baseline_recovery": {
+      "pushes": 5,
+      "recovered": 0,
+      "rate": 0.0
+    },
+    "boundaries": {},
+    "failure_list": [
+      {
+        "experiment_id": "exp_20261130_013911_e9d307",
+        "scenario": "push 400N@90deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261130_013909_a62f20/exp_20261130_013911_e9d307.json",
+        "fall_time_s": 2.2200000000000015,
+        "distance_m": 0.311
+      },
+      {
+        "experiment_id": "exp_20261130_013911_f05c04",
+        "scenario": "push 400N@270deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261130_013909_a62f20/exp_20261130_013911_f05c04.json",
+        "fall_time_s": 2.2200000000000015,
+        "distance_m": 0.054
+      },
+      {
+        "experiment_id": "exp_20261130_013911_e3976b",
+        "scenario": "push 400N@0deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261130_013909_a62f20/exp_20261130_013911_e3976b.json",
+        "fall_time_s": 2.3000000000000016,
+        "distance_m": 1.802
+      },
+      {
+        "experiment_id": "exp_20261130_013911_796962",
+        "scenario": "push 400N@180deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261130_013909_a62f20/exp_20261130_013911_796962.json",
+        "fall_time_s": 2.3000000000000016,
+        "distance_m": -0.61
+      },
+      {
+        "experiment_id": "exp_20261130_013911_0a84b7",
+        "scenario": "push 400N@135deg t=2.00s/0.15s",
+        "reason": "fall",
+        "operator": "probe",
+        "targeted": false,
+        "trace": "run_20261130_013909_a62f20/exp_20261130_013911_0a84b7.json",
+        "fall_time_s": 2.3600000000000017,
+        "distance_m": -0.26
+      }
+    ]
+  },
+  "training": [],
+  "verification": [],
+  "comparisons": [],
+  "decision": {
+    "promoted": null,
+    "active_policy": "cand-44e116-a1",
+    "baseline_preserved": true
+  },
+  "remaining_weaknesses": [
+    {
+      "source": "search",
+      "scenario": "push 400N@90deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search",
+      "scenario": "push 400N@270deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search",
+      "scenario": "push 400N@0deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search",
+      "scenario": "push 400N@180deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    },
+    {
+      "source": "search",
+      "scenario": "push 400N@135deg t=2.00s/0.15s",
+      "reason": "fall",
+      "policy": "baseline-cpg-v1"
+    }
+  ],
+  "policy_versions_used": {
+    "baseline-cpg-v1": 9
+  },
+  "experiment_counts": {
+    "baseline": 3,
+    "search": 6
+  },
+  "audit_events": 30,
+  "paths": {
+    "json": "C:\\Users\\nkema\\OneDrive\\Desktop\\kestrel autonomics\\reports\\run_20261130_013909_a62f20.json",
+    "markdown": "C:\\Users\\nkema\\OneDrive\\Desktop\\kestrel autonomics\\reports\\run_20261130_013909_a62f20.md"
+  }
+}

@@ -1,0 +1,457 @@
+{
+  "out_dir": "C:\\Users\\nkema\\OneDrive\\Desktop\\kestrel autonomics\\policies\\candidates\\run_20261129_152543_525330\\cand-525330-a2",
+  "kill_file": "C:\\Users\\nkema\\OneDrive\\Desktop\\kestrel autonomics\\experiments\\KILL_SWITCH",
+  "max_wall_s": 900,
+  "total_timesteps": 400000,
+  "failures": [
+    {
+      "pushes": [
+        {
+          "magnitude_n": 152.7,
+          "direction_deg": 90.0,
+          "start_s": 3.5,
+          "duration_s": 0.15
+        }
+      ],
+      "friction": 1.0,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 4.42,
+      "payload_offset_m": 0.12,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1039,
+      "label": "search"
+    },
+    {
+      "pushes": [
+        {
+          "magnitude_n": 220.0,
+          "direction_deg": 90.0,
+          "start_s": 2.0,
+          "duration_s": 0.15
+        }
+      ],
+      "friction": 1.0,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1011,
+      "label": "search"
+    },
+    {
+      "pushes": [
+        {
+          "magnitude_n": 220.0,
+          "direction_deg": 0.0,
+          "start_s": 2.0,
+          "duration_s": 0.15
+        }
+      ],
+      "friction": 1.0,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1013,
+      "label": "search"
+    },
+    {
+      "pushes": [
+        {
+          "magnitude_n": 220.0,
+          "direction_deg": 135.0,
+          "start_s": 2.214,
+          "duration_s": 0.15
+        }
+      ],
+      "friction": 1.0,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1031,
+      "label": "search"
+    },
+    {
+      "pushes": [
+        {
+          "magnitude_n": 220.0,
+          "direction_deg": 135.0,
+          "start_s": 4.283,
+          "duration_s": 0.15
+        }
+      ],
+      "friction": 1.0,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1034,
+      "label": "search"
+    },
+    {
+      "pushes": [
+        {
+          "magnitude_n": 176.4,
+          "direction_deg": 180.0,
+          "start_s": 2.0,
+          "duration_s": 0.15
+        }
+      ],
+      "friction": 0.3081,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1032,
+      "label": "search"
+    },
+    {
+      "pushes": [
+        {
+          "magnitude_n": 310.0,
+          "direction_deg": 180.0,
+          "start_s": 2.0,
+          "duration_s": 0.15
+        }
+      ],
+      "friction": 1.0,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1024,
+      "label": "search"
+    },
+    {
+      "pushes": [
+        {
+          "magnitude_n": 310.0,
+          "direction_deg": 135.0,
+          "start_s": 2.0,
+          "duration_s": 0.15
+        }
+      ],
+      "friction": 1.0,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1025,
+      "label": "search"
+    },
+    {
+      "pushes": [],
+      "friction": 1.0,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 7.5,
+      "payload_offset_m": 0.12,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1029,
+      "label": "search"
+    },
+    {
+      "pushes": [],
+      "friction": 0.07,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1006,
+      "label": "search"
+    },
+    {
+      "pushes": [],
+      "friction": 1.0,
+      "terrain_roughness_m": 0.08,
+      "terrain_seed": 7,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1007,
+      "label": "search"
+    }
+  ],
+  "passed": [
+    {
+      "pushes": [
+        {
+          "magnitude_n": 220.0,
+          "direction_deg": 180.0,
+          "start_s": 2.0,
+          "duration_s": 0.15
+        }
+      ],
+      "friction": 1.0,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1014,
+      "label": "search"
+    },
+    {
+      "pushes": [
+        {
+          "magnitude_n": 220.0,
+          "direction_deg": 135.0,
+          "start_s": 2.0,
+          "duration_s": 0.15
+        }
+      ],
+      "friction": 1.0,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1015,
+      "label": "search"
+    },
+    {
+      "pushes": [],
+      "friction": 0.535,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1016,
+      "label": "search"
+    },
+    {
+      "pushes": [],
+      "friction": 1.0,
+      "terrain_roughness_m": 0.04,
+      "terrain_seed": 7,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1017,
+      "label": "search"
+    },
+    {
+      "pushes": [],
+      "friction": 1.0,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 5.0,
+      "payload_offset_m": 0.12,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1019,
+      "label": "search"
+    },
+    {
+      "pushes": [
+        {
+          "magnitude_n": 130.0,
+          "direction_deg": 90.0,
+          "start_s": 2.0,
+          "duration_s": 0.15
+        }
+      ],
+      "friction": 1.0,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1021,
+      "label": "search"
+    },
+    {
+      "pushes": [
+        {
+          "magnitude_n": 130.0,
+          "direction_deg": 0.0,
+          "start_s": 2.0,
+          "duration_s": 0.15
+        }
+      ],
+      "friction": 1.0,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1023,
+      "label": "search"
+    },
+    {
+      "pushes": [],
+      "friction": 0.3025,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1026,
+      "label": "search"
+    },
+    {
+      "pushes": [],
+      "friction": 1.0,
+      "terrain_roughness_m": 0.06,
+      "terrain_seed": 7,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1027,
+      "label": "search"
+    },
+    {
+      "pushes": [],
+      "friction": 0.3071,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 0.9125,
+      "duration_s": 8.0,
+      "seed": 1035,
+      "label": "search"
+    },
+    {
+      "pushes": [
+        {
+          "magnitude_n": 130.0,
+          "direction_deg": 0.0,
+          "start_s": 4.283,
+          "duration_s": 0.15
+        }
+      ],
+      "friction": 1.0,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1037,
+      "label": "search"
+    },
+    {
+      "pushes": [
+        {
+          "magnitude_n": 114.5,
+          "direction_deg": 270.0,
+          "start_s": 2.0,
+          "duration_s": 0.15
+        }
+      ],
+      "friction": 1.0,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1038,
+      "label": "search"
+    },
+    {
+      "pushes": [
+        {
+          "magnitude_n": 130.0,
+          "direction_deg": 0.0,
+          "start_s": 1.127,
+          "duration_s": 0.15
+        }
+      ],
+      "friction": 1.0,
+      "terrain_roughness_m": 0.0,
+      "terrain_seed": 0,
+      "obstacle_height_m": 0.0,
+      "obstacle_x_m": 1.2,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "motor_strength": 1.0,
+      "duration_s": 8.0,
+      "seed": 1040,
+      "label": "search"
+    }
+  ],
+  "n_envs": 8,
+  "seed": 2,
+  "init_from": null,
+  "p_failure": 0.65,
+  "p_passed": 0.2,
+  "residual_penalty": 0.02
+}

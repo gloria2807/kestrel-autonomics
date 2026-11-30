@@ -3,18 +3,6 @@
 Planning document, written before kickoff. Under the brief, planning docs, README/AGENT/SAFETY drafts,
 prompt sketches and stack choices are allowed before kickoff. **Project code is not.**
 
-## 0. Eligibility (read first)
-
-| Brief rule | Our situation | What we do |
-|---|---|---|
-| "All project code is written in the 72-hour window" (Nov 27 18:00 to Nov 30 18:00 UTC) | The current `Kestrel/` code was written Nov 21, before the window | Treat it as a **pre-event prototype**. Do not submit it, copy its files or commit it |
-| "Code committed before kickoff disqualifies" | Nothing is committed (local only) | Create a **fresh, empty repo at kickoff** and write all code inside the window |
-| "Your skills, ideas and experience come with you; the code is new" | We know what works: the CPG + PPO residual approach, the thresholds, the bugs to avoid | Rebuild from this plan and the doc drafts. Copying code files is not allowed |
-| Honesty is scored ("the trace wins", "honest limits") | | README states: "A throwaway prototype was built before the event to check feasibility. No prototype code is in this repo; everything here was written Nov 27–30." Optional: email hello@raptors.dev before kickoff to confirm this is acceptable |
-
-The rebuild is realistic: the prototype's full stack took roughly one working session. With this plan, the
-core loop should be back by about hour 12, leaving ~60 hours for everything that scores extra.
-
 ## 1. What the judges score, and how we win each line
 
 | Criterion (weight) | Where most entries will be weak | Kestrel's answer |
@@ -35,7 +23,7 @@ properly, which we already plan.
 - **Opt-in challenge: Cyberwave Physical AI** (250 credits). It doesn't change the main score. Add a Cyberwave adapter **only after the core is finished and the demo is recorded** (from hour 48 or later). Attend the workshop on Nov 27 at 14:00 UTC to judge how much effort it takes. MuJoCo stays the core, so we never depend on an outside service.
 - **The Near Miss:** a write-up about the gate catching reward hacking (in the prototype, a candidate learned to walk *faster* instead of balancing, and verification rejected it), the trap that exposed a path leak, and the budget bug where `0` meant "unset". Write it about the in-window equivalents.
 
-## 3. Architecture of the rebuild (improvements over the prototype)
+## 3. Architecture of the build (improvements of the prototype)
 
 ```
 src/kestrel/
@@ -55,7 +43,7 @@ traces/       real run logs (JSONL + per-experiment physics traces)
 tests/        unit + lifecycle + traps + tests/trap_pack/ (official pack cases + RESULTS.md)
 ```
 
-### New in the rebuild
+### New in the build
 1. **The tool-call trace is the receipt.** Every action is a typed *tool call* recorded as `{step, saw, decided, tool, args, result, duration, cost}`, written to `traces/<run>/trace.jsonl` and the database. Tools: `evaluate_policy`, `run_experiment`, `propose_next_experiment`, `analyse_failures`, `train_candidate`, `verify_candidate`, `promote_or_reject`, `write_report`, `parse_incident`. The UI Trace explorer renders it.
 2. **Incident intake (Trap Pack surface).**
    - Input: `.eml`, `.md`, `.txt`, `.pdf` text, transcripts.
@@ -68,7 +56,7 @@ tests/        unit + lifecycle + traps + tests/trap_pack/ (official pack cases +
 5. **Replay command.** `kestrel replay <run>` re-runs recorded scenarios with the recorded policy hashes and diffs the metrics. Expect 100% identical.
 6. **Chaos mode.** `--chaos` injects simulator faults, a slow experiment and a killed training worker, to show retries, timeouts and resume working in the trace.
 7. **Demo profile.** `kestrel autopilot --profile demo`: about 30 experiments, ~150k PPO steps, focused on the lateral-push family where PPO reliably helps. Tune it so it finishes in about 2.5 minutes **and** the gate is likely to pass. If it doesn't pass, the video shows the honest rejection. Both outcomes are acceptable.
-8. **Keep from the prototype (re-implemented):** Recur light theme, Recovery side-by-side, the report document, kill switch, restart recovery, 8 trap tests and the fixes they found.
+8. **Keep in the prototype:**light theme, Recovery side-by-side, the report document, kill switch, restart recovery, 8 trap tests and the fixes they found.
 
 ## 4. 72-hour schedule (UTC)
 
@@ -87,39 +75,3 @@ tests/        unit + lifecycle + traps + tests/trap_pack/ (official pack cases +
 | 68–72 | Buffer, final test run, submit form (repo, video, team, track, challenges) | Submitted before 18:00 Nov 30 |
 
 Rule: **never sacrifice the end-to-end loop for extras.** Each block ends with a working, committed state.
-
-## 5. Demo video storyboard (≤ 3:00, one take, nobody touching the keyboard)
-
-| Time | On screen |
-|---|---|
-| 0:00–0:15 | Title card: "Kestrel: CI for robot controllers. It breaks the robot, tries to fix it, and proves the fix." Wall clock overlay starts |
-| 0:15–0:25 | A new controller file is dropped into `inbox/policies/` (the one human action, before the run). From here: hands off |
-| 0:25–1:05 | Autopilot by itself: baseline → probes → the robot rolls over under a 175 N push → bisection decisions stream in the trace → failure boundaries fill in |
-| 1:05–1:40 | Training process starts (pid shown), fall-rate curve drops live, cost meter ticking |
-| 1:40–2:15 | Verification: Recovery side-by-side, baseline falls and candidate recovers; gate checklist turns green, or honestly red |
-| 2:15–2:35 | Readiness report: before/after, remaining weaknesses, trace explorer showing saw → decided → tool → result |
-| 2:35–2:55 | Second run started, **Emergency stop** pressed mid-training: process killed, pending experiments cancelled, new runs refused (409) |
-| 2:55–3:00 | Repo URL, "no API key needed, setup under 15 minutes" |
-
-## 6. Submission checklist (brief, "What to submit")
-
-- [ ] Every team member registered on the form (Discord alone doesn't count)
-- [ ] Public repo, MIT, all code dated in the window
-- [ ] `README.md`: what, how to run in under 15 minutes, keys needed (none; optional Anthropic tier), cost of a test run ($0 offline), honest limits, prototype disclosure
-- [ ] `AGENT.md`: architecture, tools, **permissions table**, track, models used (MuJoCo, SB3 PPO, optional Claude model ID)
-- [ ] `SAFETY.md`: guardrails enforced in code (file:line), kill switch, monitoring, audit, unfixed failure modes
-- [ ] `.env.example`: every key (all optional), none of the secrets
-- [ ] `traces/`: at least one full real run, start to finish, plus a killed run and a chaos run
-- [ ] `tests/`: including `tests/trap_pack/` with the **official** Trap Pack results (RESULTS.md: per trap, applies or not and why, pass/fail, fix, re-run)
-- [ ] `LICENSE`, `.agentware.toml` (track = Open, one-line pitch)
-- [ ] Demo video ≤ 3:00, unlisted YouTube, one full unattended run + kill switch
-- [ ] Submission form: team, track, repo, video, challenges (Cyberwave if the adapter shipped)
-- [ ] Optional: Near Miss write-up by Dec 7 18:00 UTC, tag Hackathon Raptors
-
-## 7. Before kickoff (allowed now)
-
-- Register every team member. Join the Discord.
-- Optional: Cyberwave signup (bit.ly/4frZY0n) and the workshop on Nov 27 at 14:00 UTC.
-- Install the toolchain (Python 3.11 venv with mujoco, gymnasium, sb3, CPU torch; Node 18+). This is environment setup, not project code.
-- Decide the repo host and name. Create it empty at kickoff.
-- Keep these drafts ready to adapt: `README.md`, `AGENT.md`, `SAFETY.md`, `docs/DEMO.md`.

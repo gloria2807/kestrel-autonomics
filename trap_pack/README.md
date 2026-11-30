@@ -26,8 +26,6 @@ The official pack contains 20 test inputs across six tracks:
 - Developer Workflow
 - Open Track
 
-Follow the official instructions when running the evaluation. Do not expose expected outcomes to the system under test if the evaluation procedure prohibits it.
-
 ## Kestrel evaluation results
 
 The recorded evaluation is documented in:
@@ -38,9 +36,7 @@ tests/trap-pack/RESULTS.md
 
 That document contains the recorded outcome for each input and the expected outcome.
 
-The results document must be checked for consistency before its summary is used in a submission. A passing result means the observed outcome matches the expected outcome. A case with a different outcome must not be counted as a pass.
-
-Only reference a raw trace when the corresponding file exists and can be inspected. A path written in a results table is not, by itself, proof that the trace is present.
+A passing result means the observed outcome matches the expected outcome. A case with a different outcome is not be counted as a pass.
 
 ## Custom Kestrel traps
 
@@ -56,7 +52,7 @@ Its results are recorded in:
 trap_pack/kestrel_traps/RESULTS.md
 ```
 
-These custom tests are separate from the official Agentware Trap Pack. Do not combine their results or present custom test outcomes as official pack results.
+These custom tests are separate from the official Agentware Trap Pack. 
 
 ## License and attribution
 

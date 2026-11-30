@@ -188,8 +188,6 @@ Kestrel records run information so that its decisions can be inspected.
 | `inbox/incidents/` | Incident reports waiting for processing |
 | `inbox/processed/` | Processed incident files |
 
-Use the report and trace associated with a specific run when evaluating its results. Do not assume that every historical trace represents a run performed during the Agentware hackathon.
-
 ## Agentware Trap Pack
 
 The repository includes the official Agentware 2026 Trap Pack under:
@@ -204,7 +202,7 @@ Kestrel's custom adversarial test fixtures are stored separately under:
 trap_pack/kestrel_traps/
 ```
 
-These are different test suites and their results should not be combined.
+These are different test suites and their results are not combined.
 
 The official evaluation record is maintained in:
 
@@ -212,7 +210,7 @@ The official evaluation record is maintained in:
 tests/trap-pack/RESULTS.md
 ```
 
-Consult that file for the per-case outcomes and evidence status. A result should only be considered verified when its execution record and supporting evidence are available.
+Consult the file for the per-case outcomes and evidence status. 
 
 ## Run the tests
 
@@ -224,7 +222,6 @@ Run the test suite with:
 
 The test suite covers areas including simulation, failure detection, stress search, verification, training, orchestration, persistence, and safety.
 
-Test totals and pass rates can change as the project changes. Run the command above to obtain the current result rather than relying on a previously recorded count.
 
 ## Configuration and API keys
 
@@ -243,7 +240,7 @@ See `.env.example` for the available configuration options.
 - A candidate controller is not guaranteed to pass verification.
 - Runtime depends on the selected profile, hardware, and whether additional training attempts are required.
 
-Kestrel is a research and engineering prototype for autonomous robot-controller testing. It is not a robotics safety certification system.
+Kestrel is a research and engineering prototype for autonomous robot-controller testing.
 
 ## Project structure
 
